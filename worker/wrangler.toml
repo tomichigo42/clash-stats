@@ -13,4 +13,4 @@ crons = ["7,37 * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "clash-stats"
-database_id = "DATABASE_ID"
+database_id = "5474d491-f49b-4174-a067-2ccb3ea692f6"
