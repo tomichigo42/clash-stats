@@ -10,7 +10,7 @@ Historique permanent des combats Clash Royale. L'API officielle ne donne que les
 - `build_db.py` : reconstruit `clash.db` (SQLite), avec les vues `deck_stats` et `opponent_card_stats`.
 
 - `analysis.py` : type de deck, marge de victoire, sessions.
-- `export_site.py` et `site/` : la page Profil, publiée sur GitHub Pages après chaque collecte.
+- `export_site.py` et `site/` : les écrans Profil et Classement, publiés sur GitHub Pages après chaque collecte.
 
 ## Installation
 
@@ -29,3 +29,5 @@ python -m http.server -d site
 ```
 
 Projet non affilié à Supercell.
+
+Barème du classement (+12 / -8) et date de lancement : constantes `WIN`, `LOSS` et `LAUNCH` dans `site/index.html`.

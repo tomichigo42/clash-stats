@@ -48,7 +48,8 @@ def export(db, data, names):
         players.append({
             "tag": tag, "name": last.get("name") or names.get(tag, tag),
             "league": league("currentPathOfLegendSeasonResult"),
-            "best": league("bestPathOfLegendSeasonResult"), "trophies": last.get("trophies"),
+            "last": league("lastPathOfLegendSeasonResult"), "trophies": last.get("trophies"),
+            "since": int(parse_time(db.execute("SELECT MIN(time) FROM battles WHERE player=?", (tag,)).fetchone()[0]).timestamp()),
             "gaps": sum(g["tag"] == tag for g in read_jsonl(data / "gaps.jsonl")),
             "battles": battles, "others": others,
         })

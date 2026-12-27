@@ -23,7 +23,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .sub{color:var(--m);margin-top:8px}.sub b{color:#fff}
 .deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:22px}
 .card{background:var(--p);border-radius:12px;padding:8px 2px 10px;text-align:center;font-size:13px;font-weight:600;line-height:1.2;position:relative}
-.card img{display:block;width:100%;max-width:84px;aspect-ratio:5/6;object-fit:contain;margin:0 auto 6px}
+.card{hyphens:auto;overflow-wrap:anywhere}.card img{display:block;width:100%;max-width:84px;aspect-ratio:5/6;object-fit:contain;margin:0 auto 6px}
 .card.t{padding-top:36px}.card i{position:absolute;left:6px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--vd);font:800 14px/24px Figtree,sans-serif}
 .filters{display:flex;flex-wrap:wrap;gap:10px 24px;margin:20px 0 32px}.filters div{display:flex;flex-wrap:wrap;gap:6px}
 .kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;margin-bottom:32px}
@@ -53,6 +53,13 @@ button.row[aria-expanded=true]{background:#2a2038}
 .types{display:grid;gap:18px}.types b{color:var(--vl);font-size:18px}.types strong{display:block;line-height:1.3}.types span{color:#d8d5dd;font-size:15px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;line-height:1.2}summary::after{content:'+';margin-left:auto;color:var(--vl);font-size:28px}details[open] summary::after{content:'−'}summary::-webkit-details-marker{display:none}
 details .types{margin-top:14px}
+.tabs{display:flex;gap:6px;margin-bottom:24px}
+.rival{background:var(--vd);border-radius:20px;padding:20px 16px;margin:18px 0;font-size:clamp(22px,5.5vw,30px);line-height:1.2;font-weight:800}.rival small{display:block;font-size:16px;font-weight:500;line-height:1.4;margin-top:8px;color:#eadffb}
+.board{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.board button{display:grid;grid-template-columns:22px 10px minmax(0,1fr) auto 64px;gap:10px;align-items:center;width:100%;min-height:68px;padding:8px 14px 8px 12px;border-radius:14px;background:var(--p);text-align:left}
+.board button.me{background:#2a2038}.board .lg{width:10px;height:40px;border-radius:6px}.board b{display:block;font-size:18px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.board small{font-size:14px;font-weight:500;color:#d8d5dd}
+.board em{font-style:normal;font-size:24px;font-weight:800;text-align:right}.form{display:flex;gap:3px}.form s{width:8px;height:20px;border-radius:3px;background:var(--x)}.form s.o{background:var(--vl)}
+.note{color:var(--m);font-size:15px;margin-top:14px}
 footer{margin-top:32px;color:var(--m);font-size:14px}
 @media(min-width:760px){.w{padding:48px 32px 96px}.deck{grid-template-columns:repeat(8,minmax(0,1fr))}.kpi{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.full{grid-column:1/-1}.box{padding:24px}.top ol,.three{grid-template-columns:repeat(3,minmax(0,1fr))}.row{grid-template-columns:130px minmax(0,1fr) 56px 62px;gap:12px}.types{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
@@ -102,7 +109,12 @@ try {
   throw new Error('data.json indisponible');
 }
 const name = key => FR[data.cards[key].n] || data.cards[key].n;
-const state = {p: 0, deck: 'now', days: '90', mode: 'c', type: null};
+const COLORS_LG = ['#666', '#b4bcc6', '#8cc0ee', '#5c7cff', '#a06bff', '#e05be0', '#eb4b4b', '#e8b923'];
+/* Barème du classement et lundi de départ du général : à changer ici. */
+const WIN = 12, LOSS = 8, LAUNCH = Date.UTC(2026, 11, 27, 23) / 1000, WEEK = 7 * DAY;
+const store = {get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* navigation privée */ } }};
+const found = data.players.findIndex(p => p.tag === store.get('moi'));
+const state = {me: Math.max(0, found), board: 'week', p: Math.max(0, found), deck: 'now', days: '90', mode: 'c', type: null};
 
 /* Deck du moment : le plus joué sur les 20 derniers combats. */
 const currentDeck = list => {
@@ -136,18 +148,87 @@ const seasonEnd = () => {
   }
 };
 
-function render() {
+/* Lundi minuit, heure de Paris, de la semaine qui contient t (en secondes). */
+const paris = t => Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: 'Europe/Paris', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23'}).formatToParts(t * 1000).map(x => [x.type, +x.value]));
+const monday = t => {
+  const n = paris(t), day = Date.UTC(n.year, n.month - 1, n.day), start = day - (new Date(day).getUTCDay() + 6) % 7 * 864e5;
+  const w = paris(start / 1000);
+  return (2 * start - Date.UTC(w.year, w.month - 1, w.day, w.hour, w.minute, w.second)) / 1000;
+};
+const points = list => list.reduce((s, b) => Math.max(0, s + (b.w ? WIN : -LOSS)), 0);
+const ranked = P => P.battles.filter(b => b.mo === 'c');
+/* Général : somme des semaines depuis le lancement, donc jamais négatif et jamais remis à zéro. */
+const total = P => {
+  const weeks = {};
+  ranked(P).filter(b => b.t >= LAUNCH).forEach(b => (weeks[monday(b.t)] ??= []).push(b));
+  return Object.values(weeks).reduce((s, w) => s + points(w), 0);
+};
+const tabs = view => `<nav class="tabs" aria-label="Écrans"><button id="go-profil" data-go="profil" aria-pressed="${view === 'profil'}">Profil</button><button id="go-classement" data-go="classement" aria-pressed="${view === 'classement'}">Classement</button></nav>`;
+const chip = (k, v, t) => `<button id="${k}-${v}" data-k="${k}" data-v="${v}" aria-pressed="${String(state[k]) === String(v)}">${t}</button>`;
+const view = () => location.hash === '#classement' ? 'classement' : 'profil';
+const render = () => view() === 'classement' ? renderBoard() : renderProfile();
+
+function renderBoard() {
+  const now = Date.now() / 1000, start = monday(now), trial = now < LAUNCH, week = state.board === 'week';
+  const me = data.players[state.me];
+  const table = data.players.map(P => {
+    const list = ranked(P).filter(b => b.t >= (week ? start : LAUNCH));
+    return {P, list, pts: week ? points(list) : total(P)};
+  }).sort((a, b) => b.pts - a.pts || rate(b.list) - rate(a.list));
+  const i = table.findIndex(x => x.P === me), my = table[i], up = table[i - 1], down = table[i + 1];
+  const left = Math.max(1, Math.ceil((monday(start + WEEK + DAY) - now) / DAY));
+  let title, text;
+  if (!week && trial) [title, text] = ['Le général démarre lundi à minuit', 'Tout le monde part de zéro. Il cumulera toutes les semaines, sans jamais repartir à zéro.'];
+  else if (!table.some(x => x.list.length)) [title, text] = ['La semaine est ouverte', 'Personne n\'a encore joué en classé. La première victoire prend la tête.'];
+  else if (up) {
+    const gap = up.pts - my.pts, n = Math.floor(gap / WIN) + 1;
+    title = gap ? `${esc(up.P.name)} est à ${pl(gap, 'point')} devant toi` : `Égalité avec ${esc(up.P.name)}`;
+    text = `${pl(n, 'victoire')} ${n > 1 ? 'de suite ' : ''}pour passer devant.`;
+  } else {
+    title = 'Tu es en tête';
+    text = down ? `${esc(down.P.name)} est à ${pl(my.pts - down.pts, 'point')} derrière.` : 'Ajoute un ami pour lancer la course.';
+  }
+  const sinceDay = new Intl.DateTimeFormat('fr-FR', {timeZone: 'Europe/Paris', day: 'numeric', month: 'long'});
+  const partial = week ? table.filter(x => x.P.since > start) : [];
+  $('app').innerHTML = `${tabs('classement')}<h1>Classement entre amis</h1>
+${data.players.length > 1 ? `<div class="filters" style="margin:18px 0 0"><div role="group" aria-label="Qui es-tu ?">${data.players.map((p, j) => chip('me', j, `Je suis ${esc(p.name)}`)).join('')}</div></div>` : ''}
+<div class="rival" role="status">${title}<small>${text}</small></div>
+<div class="filters" style="margin:0 0 14px"><div>${chip('board', 'week', trial ? 'Manche d\'essai' : 'Cette semaine')}${chip('board', 'all', 'Général')}</div></div>
+<div class="board">${table.map((x, j) => `<button data-open="${data.players.indexOf(x.P)}" data-row="${x.P.tag}" id="row-${x.P.tag}" class="${x.P === me ? 'me' : ''}"><span>${j + 1}</span><span class="lg" style="background:${COLORS_LG[x.P.league || 0]}"></span><span><b>${esc(x.P.name)}</b><small>${LEAGUES[x.P.league || 0] || 'Pas de ligue'}, ${x.list.length ? `${pct(rate(x.list))} sur ${pl(x.list.length, 'combat')}` : 'aucun combat'}</small></span><span class="form" role="img" aria-label="${pl(wins(x.list.slice(-5)).length, 'victoire')} sur les 5 derniers">${x.list.slice(-5).map(b => `<s class="${b.w ? 'o' : ''}"></s>`).join('')}</span><em>${x.pts}</em></button>`).join('')}</div>
+<p class="note">${week ? (trial ? 'Pour se faire la main. Lundi à minuit, tout le monde repart de zéro et le vrai classement commence.' : `Encore ${pl(left, 'jour')}. Lundi à minuit, les points de la semaine repartent de zéro.`) + ' Rien ne change dans Clash Royale.' : 'Le cumul de toutes les semaines depuis le 28 décembre 2026.'}</p>
+<p class="note">Une victoire en classé rapporte ${WIN} points, une défaite en retire ${LOSS}, jamais sous zéro. Touche un joueur pour voir son profil.</p>
+${partial.length ? `<p class="note">${partial.map(x => `${esc(x.P.name)} est suivi depuis le ${sinceDay.format(x.P.since * 1000)} : ses combats d'avant manquent.`).join(' ')}</p>` : ''}`;
+  return table.map(x => x.P.tag);
+}
+
+/* Les lignes glissent de leur ancienne place à la nouvelle. */
+const slide = (old, height) => {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  [...document.querySelectorAll('[data-row]')].forEach((row, j) => {
+    const from = old.indexOf(row.dataset.row);
+    if (from >= 0 && from !== j) row.animate([{transform: `translateY(${(from - j) * height}px)`}, {transform: 'none'}], {duration: 700, easing: 'cubic-bezier(.2,.9,.3,1)'});
+  });
+};
+const show = () => {
+  const old = [...document.querySelectorAll('[data-row]')].map(x => x.dataset.row), order = render();
+  if (!order) return;
+  // Première ouverture : on rejoue les dépassements depuis la dernière visite.
+  const key = 'ordre-' + state.board, seen = old.length ? old : JSON.parse(store.get(key) || '[]');
+  slide(seen, (document.querySelector('[data-row]')?.offsetHeight || 0) + 6);
+  store.set(key, JSON.stringify(order));
+};
+
+function renderProfile() {
   const P = data.players[state.p], now = currentDeck(P.battles);
   const inMode = P.battles.filter(b => state.mode === 'd' || b.mo === state.mode);
   const B = inMode.filter(b => (state.deck === 'all' || b.dk === now) && data.at - b.t < state.days * DAY);
-  const chip = (k, v, t) => `<button id="${k}-${v}" data-k="${k}" data-v="${v}" aria-pressed="${String(state[k]) === String(v)}">${t}</button>`;
   const deck = now ? data.decks[now] : [];
   const cost = deck.reduce((s, c) => s + (data.cards[c].c || 0), 0) / (deck.length || 1);
   const days = seasonEnd();
 
-  let html = `${data.players.length > 1 ? `<nav class="filters" style="margin:0 0 20px" aria-label="Joueur"><div>${data.players.map((p, i) => chip('p', i, esc(p.name))).join('')}</div></nav>` : ''}
+  let html = `${tabs('profil')}${data.players.length > 1 ? `<nav class="filters" style="margin:0 0 20px" aria-label="Joueur"><div>${data.players.map((p, i) => chip('p', i, esc(p.name))).join('')}</div></nav>` : ''}
 <h1>${esc(P.name)}</h1>
-<p class="sub">${P.league ? `<b>${LEAGUES[P.league]}</b> en mode classé. ${P.best > P.league ? `Encore ${pl(P.best - P.league, 'ligue')} pour égaler ton record, ${LEAGUES[P.best]}.` : 'Ton record.'} Fin de saison dans ${pl(days, 'jour')}.` : ''}</p>
+<p class="sub">${LEAGUES[P.league] ? `<b>${LEAGUES[P.league]}</b> en mode classé. ${/* Le record de l'API peut dater de l'ancienne échelle à 10 ligues : on compare à la saison dernière. */ LEAGUES[P.last] ? P.last > P.league ? `Encore ${pl(P.last - P.league, 'ligue')} pour égaler la saison dernière (${LEAGUES[P.last]}).` : P.last < P.league ? `Déjà mieux que la saison dernière (${LEAGUES[P.last]}).` : 'Comme la saison dernière.' : ''} Fin de saison dans ${pl(days, 'jour')}.` : ''}</p>
 <div class="deck">${deck.map(c => `<div class="card"><img src="${esc(data.cards[c].i)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('t');this.remove()"><i aria-label="${data.cards[c].c} élixirs">${data.cards[c].c ?? '?'}</i>${esc(name(c))}</div>`).join('')}</div>
 <div class="filters"><div>${chip('deck', 'now', `Ce deck (${dec(cost)} d'élixir)`)}${chip('deck', 'all', 'Tous mes decks')}</div><div>${chip('days', 90, '90 jours')}${chip('days', 30, '30 jours')}</div><div>${chip('mode', 'c', 'Mode classé')}${chip('mode', 't', 'Trophées')}${chip('mode', 'd', 'Les deux')}</div></div>`;
 
@@ -181,7 +262,7 @@ function render() {
   } else {
     const weak = B.filter(b => b.tw < 0), latest = B.at(-1), S = [];
     if (L.length >= 5 && crushed.length / L.length >= .5) S.push([`${crushed.length} sur ${L.length}`, 'défaites sont écrasantes', `Tu ne perds pas de peu, tu te fais déborder. Regarde les replays de tes dernières et cherche quelle attaque passe à chaque fois.`]);
-    if (tight >= 3) S.push([`${tightW.length} sur ${tight}`, 'combats serrés gagnés', tightW.length > tightL.length ? 'Quand tu tiens en défense, tu gagnes le plus souvent. La défense est donc la priorité.' : 'Les fins de match te coûtent cher. Garde un sort pour finir.']);
+    if (tight >= 3) S.push([`${tightW.length} sur ${tight}`, 'combats serrés gagnés', tightW.length > tightL.length ? 'Quand tu tiens en défense, tu gagnes le plus souvent. La défense est donc la priorité.' : tightW.length === tightL.length ? 'Une fois sur deux. Les prochains combats diront si tu sais finir.' : 'Les fins de match te coûtent cher. Garde un sort pour finir.']);
     if (weak.length > B.length / 2) S.push([`${weak.length} sur ${B.length}`, 'combats avec une tour moins haute que la sienne', latest.tw >= 0 ? "C'était un vrai handicap. C'est corrigé maintenant : tes prochains résultats seront plus justes." : 'Ta tour a moins de vie et de dégâts. Monte ta troupe de tour en priorité.']);
     if (S.length) html += `<section class="box top full"><h2>Premiers signaux</h2><p class="sub">À confirmer : ${pl(B.length, 'combat')}, c'est encore peu.</p><ol>${S.map(s => `<li><strong>${s[0]}</strong><b>${s[1]}</b>${s[2]}</li>`).join('')}</ol></section>`;
   }
@@ -255,13 +336,20 @@ function render() {
 $('app').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
+  if (b.dataset.go || b.dataset.open) {
+    if (b.dataset.open) { state.p = b.dataset.open; state.type = null; }
+    location.hash = b.dataset.go || 'profil';
+    return;
+  }
   if (b.dataset.type) state.type = state.type === b.dataset.type ? null : b.dataset.type;
   else { state[b.dataset.k] = b.dataset.v; state.type = null; }
+  if (b.dataset.k === 'me') { store.set('moi', data.players[state.me].tag); state.p = state.me; }
   const {id} = b;
-  render();
+  show();
   $(id)?.focus({preventScroll: true});
 });
-if (data.players.length) render();
+addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
+if (data.players.length) show();
 else $('app').innerHTML = '<h1>Aucun combat enregistré</h1><p class="sub">La première collecte n\'a pas encore tourné.</p>';
 </script>
 </body>
