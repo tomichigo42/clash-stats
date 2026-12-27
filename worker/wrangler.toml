@@ -1,0 +1,16 @@
+name = "clash-stats"
+main = "index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[vars]
+ORIGIN = "https://tomichigo42.github.io"
+REPO = "tomichigo42/clash-stats"
+
+[triggers]
+crons = ["7,37 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "clash-stats"
+database_id = "DATABASE_ID"

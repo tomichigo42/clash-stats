@@ -40,7 +40,7 @@ def export(db, data, names):
                 "cr": [b["crowns"], b["opp_crowns"]], "dk": b["deck_id"], "op": sides["opp"],
                 "a": b["opp_type"] or "Autre", "gp": rounded(b["margin"]), "k": b["margin_level"],
                 "lv": rounded(b["level_gap"], 2), "tw": b["tower_gap"],
-                "el": rounded(b["leaked"]), "oe": rounded(b["opp_leaked"]), "ls": b["losses_before"],
+                "el": rounded(b["leaked"]), "oe": rounded(b["opp_leaked"]), "ls": b["losses_before"], "tc": b["trophy_change"] or 0,
             })
         profiles = read_jsonl(data / "profiles" / f"{tag}.jsonl")
         last = profiles[-1] if profiles else {}

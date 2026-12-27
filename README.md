@@ -12,6 +12,8 @@ Historique permanent des combats Clash Royale. L'API officielle ne donne que les
 - `analysis.py` : type de deck, marge de victoire, sessions.
 - `export_site.py` et `site/` : les écrans Profil et Classement, publiés sur GitHub Pages après chaque collecte.
 
+- `worker/` : serveur Cloudflare (Worker et base D1) qui garde les défis et lance la collecte toutes les 30 minutes. Son adresse va dans `site/api.json`; sans ce fichier, l'onglet Défi reste caché.
+
 ## Installation
 
 1. Créer une clé sur https://developer.clashroyale.com en autorisant l'IP du proxy RoyaleAPI (https://docs.royaleapi.com/proxy.html).

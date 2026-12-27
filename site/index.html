@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#000000">
 <title>Clash stats</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Saira+Condensed:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--v:#9256da;--vl:#af7cee;--vd:#6440a4;--p:#121212;--m:#b4b0bb;--x:#ff7d5c;--n:#cfc8da}
 *{box-sizing:border-box;min-width:0}
@@ -59,6 +59,17 @@ details .types{margin-top:14px}
 .board button{display:grid;grid-template-columns:22px 10px minmax(0,1fr) auto 64px;gap:10px;align-items:center;width:100%;min-height:68px;padding:8px 14px 8px 12px;border-radius:14px;background:var(--p);text-align:left}
 .board button.me{background:#2a2038}.board .lg{width:10px;height:40px;border-radius:6px}.board b{display:block;font-size:18px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.board small{font-size:14px;font-weight:500;color:#d8d5dd}
 .board em{font-style:normal;font-size:24px;font-weight:800;text-align:right}.form{display:flex;gap:3px}.form s{width:8px;height:20px;border-radius:3px;background:var(--x)}.form s.o{background:var(--vl)}
+.vsbox{--a:#ffe14a;--b:#ff6fa8;background:#2d0f4d;border-radius:20px;padding:20px 16px;margin-top:16px}.vsbox h2,.vsbox p{color:#fff}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}.hd>:last-child{text-align:right}
+.hd b{display:block;font:800 clamp(24px,7vw,56px)/1 'Saira Condensed',Figtree,sans-serif;overflow-wrap:anywhere}.vs{text-align:center;font:800 clamp(32px,9vw,64px)/1 'Saira Condensed',Figtree,sans-serif}.vs small{display:block;font:600 14px/1.3 Figtree,sans-serif;margin-top:6px}
+.pips{display:flex;gap:5px;margin-top:8px;padding:0 3px}.hd>:last-child .pips{flex-direction:row-reverse}.pips u{width:16px;height:11px;transform:skewX(-20deg);background:#4a2378}
+.say{text-align:center;font-weight:700;margin:16px 0 4px}.round{padding:10px 0 0}.round>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:baseline;text-align:center;font-size:15px}
+.round strong{font:800 26px/1.1 'Saira Condensed',Figtree,sans-serif;color:var(--a);text-align:left;white-space:nowrap}.round strong:last-child{color:var(--b);text-align:right}.round .dim{opacity:.5}
+.gauge{height:16px;background:var(--b);transform:skewX(-20deg);margin:6px 4px 0;overflow:hidden}.gauge i{display:block;height:100%;background:var(--a);border-right:4px solid #fff;transition:width .8s cubic-bezier(.2,.9,.3,1)}
+.vsbox button{background:#4a2378}.vsbox button[aria-pressed=true],.vsbox .main{background:var(--a);color:#1d0833}.vsbox button:disabled{opacity:.5;cursor:default}
+.go{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:16px}fieldset{border:0;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px}legend{padding:0;margin-bottom:6px;font-weight:700}
+.vsbox input{font:700 18px Figtree,sans-serif;min-height:44px;width:180px;border:0;border-radius:99px;padding:0 18px;background:#fff;color:#1d0833;text-transform:uppercase}.code{font:800 34px/1.2 'Saira Condensed',monospace;letter-spacing:4px;color:var(--a);user-select:all}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .note{color:var(--m);font-size:15px;margin-top:14px}
 footer{margin-top:32px;color:var(--m);font-size:14px}
 @media(min-width:760px){.w{padding:48px 32px 96px}.deck{grid-template-columns:repeat(8,minmax(0,1fr))}.kpi{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.full{grid-column:1/-1}.box{padding:24px}.top ol,.three{grid-template-columns:repeat(3,minmax(0,1fr))}.row{grid-template-columns:130px minmax(0,1fr) 56px 62px;gap:12px}.types{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -163,10 +174,120 @@ const total = P => {
   ranked(P).filter(b => b.t >= LAUNCH).forEach(b => (weeks[monday(b.t)] ??= []).push(b));
   return Object.values(weeks).reduce((s, w) => s + points(w), 0);
 };
-const tabs = view => `<nav class="tabs" aria-label="Écrans"><button id="go-profil" data-go="profil" aria-pressed="${view === 'profil'}">Profil</button><button id="go-classement" data-go="classement" aria-pressed="${view === 'classement'}">Classement</button></nav>`;
+const tabs = view => `<nav class="tabs" aria-label="Écrans"><button id="go-profil" data-go="profil" aria-pressed="${view === 'profil'}">Profil</button><button id="go-classement" data-go="classement" aria-pressed="${view === 'classement'}">Classement</button>${api ? `<button id="go-defi" data-go="defi" aria-pressed="${view === 'defi'}">Défi${waiting().length ? ` (${waiting().length})` : ''}</button>` : ''}</nav>`;
 const chip = (k, v, t) => `<button id="${k}-${v}" data-k="${k}" data-v="${v}" aria-pressed="${String(state[k]) === String(v)}">${t}</button>`;
-const view = () => location.hash === '#classement' ? 'classement' : 'profil';
-const render = () => view() === 'classement' ? renderBoard() : renderProfile();
+const view = () => location.hash === '#classement' ? 'classement' : location.hash === '#defi' && api ? 'defi' : 'profil';
+const render = () => ({classement: renderBoard, defi: renderDefi, profil: renderProfile})[view()]();
+
+/* Défis : le serveur garde qui défie qui, la page calcule les scores avec les combats. */
+const api = await fetch('api.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(x => x && x.url).catch(() => null);
+const MODES = {c: 'Mode classé', t: 'Trophées', d: 'Les deux'};
+const signed = n => (n > 0 ? '+' : n < 0 ? '-' : '') + Math.abs(n);
+const best = l => { let m = 0, n = 0; l.forEach(b => m = Math.max(m, n = b.w ? n + 1 : 0)); return m; };
+const ROUNDS = {
+  net: [m => ({c: 'Étapes nettes', t: 'Trophées gagnés', d: 'Victoires nettes'})[m], (l, m) => m === 't' ? l.reduce((s, b) => s + b.tc, 0) : 2 * wins(l).length - l.length, signed],
+  cr: [() => 'Écart de couronnes', l => l.reduce((s, b) => s + b.cr[0] - b.cr[1], 0), signed],
+  sr: [() => 'Meilleure série', best, String],
+  w: [() => 'Combats gagnés', l => wins(l).length, String],
+  wr: [() => 'Win rate', l => Math.round(rate(l) * 100), v => v + '\u00a0%'],
+  n: [() => 'Combats joués', l => l.length, String]};
+let duels = [], failure = '', fresh = '', draft = {opponent: null, days: 7, mode: 'c', rounds: ['net', 'cr', 'sr']};
+const meTag = () => data.players[state.me].tag;
+const myCode = () => store.get('code-' + meTag());
+const player = tag => data.players.find(p => p.tag === tag);
+const waiting = () => duels.filter(d => d.status === 'pending' && d.b === meTag());
+const call = async (path, body) => {
+  let res, out;
+  try {
+    res = await fetch(api + path, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({tag: meTag(), code: myCode(), ...body})} : {});
+    out = await res.json();
+  } catch { throw new Error('Le serveur ne répond pas. Réessaie dans un instant.'); }
+  if (!res.ok) throw Object.assign(new Error(out.error || 'Erreur du serveur.'), {status: res.status});
+  if (out.duels) duels = out.duels.filter(d => player(d.a) && player(d.b));
+  return out;
+};
+const score = d => {
+  const mine = d.a === meTag() || d.b !== meTag() ? [d.a, d.b] : [d.b, d.a];
+  const lists = mine.map(t => player(t).battles.filter(b => b.t >= d.start && b.t < d.end && (d.mode === 'd' || b.mo === d.mode)));
+  const rows = d.rounds.map(k => { const v = lists.map(l => ROUNDS[k][1](l, d.mode)); return {k, v, s: Math.sign(v[0] - v[1])}; });
+  return {names: mine.map(t => t === meTag() ? 'Toi' : esc(player(t).name)), rows, lists, a: rows.filter(x => x.s > 0).length, b: rows.filter(x => x.s < 0).length};
+};
+const gauge = ([a, b]) => { const lo = Math.min(a, b, 0), x = a - lo, y = b - lo; return x + y ? Math.max(12, Math.min(88, 50 + (x - y) / (x + y) * 90)) : 50; };
+const remaining = s => s >= DAY ? pl(Math.ceil(s / DAY), 'jour') : s >= 3600 ? pl(Math.ceil(s / 3600), 'heure') : pl(Math.max(1, Math.ceil(s / 60)), 'minute');
+
+function duelBox(d) {
+  const now = Date.now() / 1000, over = now >= d.end, S = score(d), [x, y] = S.names, lead = Math.sign(S.a - S.b);
+  const pips = n => `<div class="pips" role="img" aria-label="${pl(n, 'round')}">${S.rows.map((_, i) => `<u style="${i < n ? 'background:currentColor' : ''}"></u>`).join('')}</div>`;
+  const key = 'tete-' + d.id, before = store.get(key), changed = before !== null && +before !== lead && lead;
+  store.set(key, lead);
+  const you = x === 'Toi', who = lead > 0 ? x : y;
+  const say = over ? (lead ? (lead > 0 && you ? `Tu remportes le défi ${S.a} à ${S.b}` : `${who} remporte le défi ${Math.max(S.a, S.b)} à ${Math.min(S.a, S.b)}`) : 'Égalité. Revanche ?')
+    : !S.lists.some(l => l.length) ? 'Les compteurs sont à zéro. Premier combat, premier avantage.'
+    : !lead ? 'Égalité parfaite' : lead > 0 && you ? (changed ? `Tu passes devant ${y}` : 'Tu mènes') : changed ? `${who} vient de passer devant` : `${who} mène`;
+  const late = over && data.at < d.end ? '<p class="say" style="font-weight:500">Score provisoire, la dernière collecte arrive.</p>' : '';
+  return `<section class="vsbox"><div class="hd"><div style="color:var(--a)"><b>${x}</b>${pips(S.a)}</div><div class="vs">${over ? 'KO' : 'VS'}<small>${over ? 'Terminé' : `Encore ${remaining(d.end - now)}`}<br>${MODES[d.mode]}</small></div><div style="color:var(--b)"><b>${y}</b>${pips(S.b)}</div></div><p class="say" role="status">${say}</p>${late}
+${S.rows.map(({k, v, s}) => `<div class="round"><div><strong class="${s < 0 ? 'dim' : ''}">${ROUNDS[k][2](v[0])}</strong><span>${ROUNDS[k][0](d.mode)}${k === 'wr' && Math.min(...S.lists.map(l => l.length)) < 10 ? ' (provisoire)' : ''}</span><strong class="${s > 0 ? 'dim' : ''}">${ROUNDS[k][2](v[1])}</strong></div><div class="gauge"><i style="width:${gauge(v)}%"></i></div></div>`).join('')}
+${over && you ? `<div class="go"><button class="main" id="again-${d.id}" data-again="${d.id}">Prendre une revanche</button></div>` : ''}</section>`;
+}
+
+function renderDefi() {
+  const me = data.players[state.me], tag = me.tag, code = myCode(), others = data.players.filter(p => p.tag !== tag), now = Date.now() / 1000;
+  if (!others.some(p => p.tag === draft.opponent)) draft.opponent = others[0]?.tag;
+  const label = d => `${d.days === 7 ? 'Une semaine' : 'Trois jours'}, ${MODES[d.mode].toLowerCase()}, ${d.rounds.map(k => ROUNDS[k][0](d.mode).toLowerCase()).join(', ')}`;
+  const act = (d, a, t, main) => `<button id="${a}-${d.id}" data-act="${a}" data-id="${d.id}" class="${main ? 'main' : ''}">${t}</button>`;
+  const inbox = waiting(), sent = duels.filter(d => d.status === 'pending' && d.a === tag);
+  const live = duels.filter(d => d.status === 'on' && d.end > now), done = duels.filter(d => d.status === 'on' && d.end <= now).slice(0, 5);
+  const busy = t => duels.some(d => (d.status === 'pending' || d.end > now) && [d.a, d.b].includes(tag) && [d.a, d.b].includes(t));
+  const pick = (k, v, t) => `<button id="d-${k}-${v}" data-d="${k}" data-v="${v}" aria-pressed="${k === 'rounds' ? draft.rounds.includes(v) : draft[k] === v}">${t}</button>`;
+  const ok = [3, 5].includes(draft.rounds.length);
+  let html = `${tabs('defi')}<h1>Défie un ami</h1><p class="sub">Chaque indicateur est un round. Celui qui en gagne le plus remporte le défi.</p>
+<div class="filters" style="margin:18px 0 0"><div role="group" aria-label="Qui es-tu ?">${data.players.map((p, j) => chip('me', j, `Je suis ${esc(p.name)}`)).join('')}</div></div>
+${failure ? `<p class="say" role="alert" style="color:var(--x);text-align:left">${esc(failure)}</p>` : ''}`;
+  if (fresh) html += `<section class="vsbox"><h2>Ton code</h2><p class="code">${esc(fresh)}</p><p>Il est enregistré sur cet appareil. Garde-le : il te le faudra sur un autre téléphone ou un ordinateur.</p><div class="go"><button class="main" id="kept" data-kept="1">C'est noté</button></div></section>`;
+  else if (!code) html += `<section class="vsbox"><h2>Confirme que tu es ${esc(me.name)}</h2><p>Un code évite qu'un autre joue à ta place. La première fois, l'app t'en donne un.</p><div class="go"><button class="main" id="claim" data-claim="1">Recevoir mon code</button></div><form class="go" id="login"><input id="code" aria-label="Ton code" placeholder="Ton code" maxlength="8" autocomplete="off" autocapitalize="characters"><button>J'ai déjà un code</button></form></section>`;
+  if (inbox.length && code) html += inbox.map(d => `<section class="vsbox"><h2>${esc(player(d.a).name)} te défie</h2><p style="margin-top:6px">${label(d)}. Les compteurs partent de zéro quand tu acceptes.</p><div class="go">${act(d, 'accept', 'Accepter', 1)}${act(d, 'refuse', 'Refuser')}</div></section>`).join('');
+  html += live.map(duelBox).join('') + sent.map(d => `<section class="vsbox"><h2>En attente de ${esc(player(d.b).name)}</h2><p style="margin-top:6px">${label(d)}. Préviens-le : l'app n'envoie pas encore de message.</p>${code ? `<div class="go">${act(d, 'cancel', 'Annuler')}</div>` : ''}</section>`).join('');
+  if (code && !fresh && others.length) html += busy(draft.opponent) && others.length === 1 ? '' : `<section class="vsbox" id="new"><h2>Nouveau défi</h2>
+<fieldset><legend>Adversaire</legend>${others.map(p => pick('opponent', p.tag, esc(p.name))).join('')}</fieldset>
+<fieldset><legend>Durée</legend>${pick('days', 3, 'Trois jours')}${pick('days', 7, 'Une semaine')}</fieldset>
+<fieldset><legend>Combats pris en compte</legend>${Object.keys(MODES).map(m => pick('mode', m, MODES[m])).join('')}</fieldset>
+<fieldset><legend>Rounds, 3 ou 5</legend>${Object.keys(ROUNDS).map(k => pick('rounds', k, ROUNDS[k][0](draft.mode))).join('')}</fieldset>
+<div class="go"><button class="main" id="send" data-send="1" ${ok && !busy(draft.opponent) ? '' : 'disabled'}>Défier ${esc(player(draft.opponent).name)}</button><span>${busy(draft.opponent) ? 'Un défi est déjà ouvert entre vous.' : ok ? '' : `${draft.rounds.length} choisi${draft.rounds.length > 1 ? 's' : ''}, il en faut 3 ou 5.`}</span></div></section>`;
+  html += done.map(duelBox).join('');
+  $('app').innerHTML = html;
+}
+const attempt = async (path, body) => {
+  failure = '';
+  try { return await call(path, body); }
+  catch (e) {
+    failure = e.message;
+    if (e.status === 403 && path !== '/login') store.set('code-' + meTag(), '');
+  } finally { show(); }
+};
+const refresh = () => call('/duels').then(show).catch(e => { if (view() === 'defi') { failure = e.message; show(); } });
+async function defiClick(b) {
+  const D = b.dataset;
+  if (D.kept) { fresh = ''; return show(); }
+  if (D.claim) {
+    const out = await attempt('/claim', {});
+    if (out) { store.set('code-' + meTag(), out.code); fresh = out.code; show(); }
+  } else if (D.send) { b.disabled = true; await attempt('/duels', draft); }
+  else if (D.act) { b.disabled = true; await attempt(`/duels/${D.id}/${D.act}`, {}); }
+  else if (D.again) {
+    const d = duels.find(x => x.id === +D.again);
+    b.disabled = true;
+    await attempt('/duels', {opponent: d.a === meTag() ? d.b : d.a, days: d.days, mode: d.mode, rounds: d.rounds});
+  } else if (D.d) {
+    if (D.d === 'rounds') draft.rounds = Object.keys(ROUNDS).filter(k => k === D.v ? !draft.rounds.includes(k) : draft.rounds.includes(k));
+    else draft[D.d] = D.d === 'days' ? +D.v : D.v;
+    show(); $(b.id)?.focus({preventScroll: true});
+  }
+}
+$('app').addEventListener('submit', async e => {
+  e.preventDefault();
+  const code = $('code').value.trim().toUpperCase();
+  if (await attempt('/login', {code})) { store.set('code-' + meTag(), code); show(); }
+});
 
 function renderBoard() {
   const now = Date.now() / 1000, start = monday(now), trial = now < LAUNCH, week = state.board === 'week';
@@ -341,15 +462,17 @@ $('app').addEventListener('click', e => {
     location.hash = b.dataset.go || 'profil';
     return;
   }
+  if (['kept', 'claim', 'send', 'act', 'again', 'd'].some(k => k in b.dataset)) return void defiClick(b);
+  if (b.type === 'submit' && b.form) return;
   if (b.dataset.type) state.type = state.type === b.dataset.type ? null : b.dataset.type;
   else { state[b.dataset.k] = b.dataset.v; state.type = null; }
-  if (b.dataset.k === 'me') { store.set('moi', data.players[state.me].tag); state.p = state.me; }
+  if (b.dataset.k === 'me') { store.set('moi', data.players[state.me].tag); state.p = state.me; failure = fresh = ''; }
   const {id} = b;
   show();
   $(id)?.focus({preventScroll: true});
 });
-addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
-if (data.players.length) show();
+addEventListener('hashchange', () => { show(); scrollTo(0, 0); if (view() === 'defi') refresh(); });
+if (data.players.length) { show(); if (api) refresh(); }
 else $('app').innerHTML = '<h1>Aucun combat enregistré</h1><p class="sub">La première collecte n\'a pas encore tourné.</p>';
 </script>
 </body>
