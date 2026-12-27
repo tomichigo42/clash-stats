@@ -21,8 +21,8 @@ button[aria-pressed=true]{background:var(--v)}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(hover:hover){button:hover{background:var(--vd)}}
 .sub{color:var(--m);margin-top:8px}.sub b{color:#fff}
-.deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
-.card{background:var(--p);border-radius:12px;padding:8px 6px 10px;text-align:center;font-size:13px;font-weight:600;line-height:1.2;position:relative}
+.deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:22px}
+.card{background:var(--p);border-radius:12px;padding:8px 2px 10px;text-align:center;font-size:13px;font-weight:600;line-height:1.2;position:relative}
 .card img{display:block;width:100%;max-width:84px;aspect-ratio:5/6;object-fit:contain;margin:0 auto 6px}
 .card.t{padding-top:36px}.card i{position:absolute;left:6px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--vd);font:800 14px/24px Figtree,sans-serif}
 .filters{display:flex;flex-wrap:wrap;gap:10px 24px;margin:20px 0 32px}.filters div{display:flex;flex-wrap:wrap;gap:6px}
@@ -182,7 +182,7 @@ function render() {
     const weak = B.filter(b => b.tw < 0), latest = B.at(-1), S = [];
     if (L.length >= 5 && crushed.length / L.length >= .5) S.push([`${crushed.length} sur ${L.length}`, 'défaites sont écrasantes', `Tu ne perds pas de peu, tu te fais déborder. Regarde les replays de tes dernières et cherche quelle attaque passe à chaque fois.`]);
     if (tight >= 3) S.push([`${tightW.length} sur ${tight}`, 'combats serrés gagnés', tightW.length > tightL.length ? 'Quand tu tiens en défense, tu gagnes le plus souvent. La défense est donc la priorité.' : 'Les fins de match te coûtent cher. Garde un sort pour finir.']);
-    if (weak.length > B.length / 2) S.push([`${weak.length} sur ${B.length}`, 'combats avec une tour moins haute que la sienne', latest.tw >= 0 ? "C'était un vrai handicap. C'est corrigé dans ton dernier combat : tes prochains résultats seront plus justes." : 'Ta tour a moins de vie et de dégâts. Monte ta troupe de tour en priorité.']);
+    if (weak.length > B.length / 2) S.push([`${weak.length} sur ${B.length}`, 'combats avec une tour moins haute que la sienne', latest.tw >= 0 ? "C'était un vrai handicap. C'est corrigé maintenant : tes prochains résultats seront plus justes." : 'Ta tour a moins de vie et de dégâts. Monte ta troupe de tour en priorité.']);
     if (S.length) html += `<section class="box top full"><h2>Premiers signaux</h2><p class="sub">À confirmer : ${pl(B.length, 'combat')}, c'est encore peu.</p><ol>${S.map(s => `<li><strong>${s[0]}</strong><b>${s[1]}</b>${s[2]}</li>`).join('')}</ol></section>`;
   }
 
