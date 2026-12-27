@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>Clash stats</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--v:#9256da;--vl:#af7cee;--vd:#6440a4;--p:#121212;--m:#b4b0bb;--x:#ff7d5c;--n:#cfc8da}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:#fff;font:16px/1.5 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.w{max-width:1080px;margin:auto;padding:24px 16px 72px}
+h1,h2,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;font-weight:800;overflow-wrap:anywhere}
+h2{font-size:22px;line-height:1.2;font-weight:800}
+button{font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#242424;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:var(--v)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(hover:hover){button:hover{background:var(--vd)}}
+.sub{color:var(--m);margin-top:8px}.sub b{color:#fff}
+.deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.card{background:var(--p);border-radius:12px;padding:8px 6px 10px;text-align:center;font-size:13px;font-weight:600;line-height:1.2;position:relative}
+.card img{display:block;width:100%;max-width:84px;aspect-ratio:5/6;object-fit:contain;margin:0 auto 6px}
+.card.t{padding-top:36px}.card i{position:absolute;left:6px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--vd);font:800 14px/24px Figtree,sans-serif}
+.filters{display:flex;flex-wrap:wrap;gap:10px 24px;margin:20px 0 32px}.filters div{display:flex;flex-wrap:wrap;gap:6px}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;margin-bottom:32px}
+.kpi b{display:block;font-size:clamp(36px,9vw,56px);line-height:1;font-weight:800;margin-bottom:6px}.kpi span{display:block;font-size:15px;color:var(--m);line-height:1.4}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.box{background:var(--p);border-radius:20px;padding:20px 16px}.box>.sub{font-size:15px;margin:6px 0 14px}
+.grid,.lock,.three,.types,.top ol{grid-template-columns:minmax(0,1fr)}
+.top{background:var(--vd)}.top .sub{color:#eadffb}.top ol{display:grid;gap:20px}
+.top li b{display:block;font-size:19px;line-height:1.25;margin-bottom:4px}.top li strong{display:block;font-size:36px;line-height:1.1;font-weight:800}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) 50px 52px;gap:8px;align-items:center;min-height:44px;width:100%;padding:0 4px;border-radius:10px;background:none;font:15px/1.2 Figtree,sans-serif;text-align:left;color:#fff}
+.row em{font-style:normal;font-weight:800;text-align:right}.row small{font-size:14px;color:var(--m);text-align:right}
+.head{min-height:28px;color:var(--m);font-size:13px}.head span:nth-child(2){display:flex;justify-content:space-between}.head span:nth-child(n+3){text-align:right}
+button.row[aria-expanded=true]{background:#2a2038}
+.track{height:24px;position:relative;background:#242424;border-radius:6px}.track i,.track u,.track s{position:absolute}
+.track i{width:2px;top:0;bottom:0;background:#fff}.track u{top:9px;height:6px;border-radius:9px;opacity:.55}.track s{width:12px;height:12px;top:6px;border-radius:50%;margin-left:-6px}
+.more{background:#2a2038;border-radius:14px;padding:16px;margin:8px 0}.more p+p{margin-top:8px}
+.three{display:grid;gap:14px;margin-bottom:18px}.three b{display:block;font-size:30px;line-height:1.1;font-weight:800}.three span{color:var(--m);font-size:15px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-bottom:10px}.key span::before{content:'';display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--c);margin-right:6px;vertical-align:-2px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;font-size:15px}.split b+span{text-align:right;color:var(--m);font-size:14px}
+.bars{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;height:30px}.bars div{display:flex}.bars div:first-child{justify-content:flex-end;border-right:2px solid #fff}
+.bars i{font:700 13px/30px Figtree,sans-serif;text-align:center;overflow:hidden}
+.last li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0}
+.last strong{border-radius:10px;text-align:center;line-height:40px;font-size:18px;font-weight:800;color:#000}
+.last span{line-height:1.3}.last small{display:block;color:var(--m);font-size:14px}.last em{font-style:normal;font-size:14px;color:var(--m);text-align:right}
+.lock{display:grid;gap:14px}.lock div>span{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}.lock div>span em{flex:none;font-style:normal;color:var(--m);white-space:nowrap}
+.fill{display:block;height:8px;border-radius:9px;background:#2c2c2c;overflow:hidden}.fill i{display:block;height:100%;background:var(--v)}
+.types{display:grid;gap:18px}.types b{color:var(--vl);font-size:18px}.types strong{display:block;line-height:1.3}.types span{color:#d8d5dd;font-size:15px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;line-height:1.2}summary::after{content:'+';margin-left:auto;color:var(--vl);font-size:28px}details[open] summary::after{content:'−'}summary::-webkit-details-marker{display:none}
+details .types{margin-top:14px}
+footer{margin-top:32px;color:var(--m);font-size:14px}
+@media(min-width:760px){.w{padding:48px 32px 96px}.deck{grid-template-columns:repeat(8,minmax(0,1fr))}.kpi{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.full{grid-column:1/-1}.box{padding:24px}.top ol,.three{grid-template-columns:repeat(3,minmax(0,1fr))}.row{grid-template-columns:130px minmax(0,1fr) 56px 62px;gap:12px}.types{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="w" id="app"><p>Chargement des combats…</p></main>
+<script type="module">
+const MIN = 20, FORM = 30, DAY = 86400;
+const LEAGUES = ['', 'Master I', 'Master II', 'Master III', 'Champion', 'Grand Champion', 'Royal Champion', 'Ultimate Champion'];
+// Traductions sûres seulement : une carte absente garde son nom anglais.
+const FR = {'Archer Queen':'Reine des archères','Archers':'Archères','Arrows':'Flèches','Baby Dragon':'Bébé dragon','Balloon':'Ballon','Bandit':'Voleuse','Barbarian Barrel':'Fût à barbare','Barbarians':'Barbares','Bats':'Chauves-souris','Battle Ram':'Bélier de combat','Bomb Tower':'Tour à bombes','Bomber':'Bombardier','Bowler':'Bouliste','Cannon':'Canon','Cannon Cart':'Charrette à canon','Clone':'Clonage','Dark Prince':'Prince ténébreux','Dart Goblin':'Gobelin à sarbacane','Earthquake':'Tremblement de terre','Electro Dragon':'Dragon électrique','Electro Giant':'Géant électrique','Electro Spirit':'Esprit électrique','Electro Wizard':'Sorcier électrique','Elite Barbarians':"Barbares d'élite",'Elixir Golem':"Golem d'élixir",'Executioner':'Bourreau','Fire Spirit':'Esprit de feu','Fireball':'Boule de feu','Firecracker':'Artificière','Fisherman':'Pêcheur','Flying Machine':'Machine volante','Freeze':'Gel','Furnace':'Fournaise','Giant':'Géant','Giant Skeleton':'Squelette géant','Giant Snowball':'Boule de neige','Goblin Barrel':'Fût à gobelins','Goblin Cage':'Cage gobeline','Goblin Gang':'Gang de gobelins','Goblin Hut':'Cabane de gobelins','Goblins':'Gobelins','Golden Knight':"Chevalier d'or",'Graveyard':'Cimetière','Guards':'Gardes','Hog Rider':'Chevaucheur de cochon','Hunter':'Chasseur','Ice Golem':'Golem de glace','Ice Spirit':'Esprit de glace','Ice Wizard':'Sorcier de glace','Inferno Dragon':"Dragon de l'enfer",'Inferno Tower':"Tour de l'enfer",'Knight':'Chevalier','Lava Hound':'Molosse de lave','Lightning':'Foudre','Lumberjack':'Bûcheron','Magic Archer':'Archer magique','Mega Knight':'Méga chevalier','Mega Minion':'Méga gargouille','Miner':'Mineur','Minion Horde':'Horde de gargouilles','Minions':'Gargouilles','Mirror':'Miroir','Monk':'Moine','Mortar':'Mortier','Mother Witch':'Mère sorcière','Musketeer':'Mousquetaire','Night Witch':'Sorcière de la nuit','Phoenix':'Phénix','Princess':'Princesse','Ram Rider':'Chevaucheuse de bélier','Rascals':'Fripons','Rocket':'Roquette','Royal Delivery':'Livraison royale','Royal Ghost':'Fantôme royal','Royal Giant':'Géant royal','Royal Hogs':'Cochons royaux','Royal Recruits':'Recrues royales','Skeleton Army':'Armée de squelettes','Skeleton Barrel':'Fût à squelettes','Skeleton King':'Roi squelette','Skeletons':'Squelettes','Spear Goblins':'Gobelins à lances','The Log':'Bûche','Three Musketeers':'Trois mousquetaires','Tombstone':'Pierre tombale','Tornado':'Tornade','Valkyrie':'Valkyrie','Witch':'Sorcière','Wizard':'Sorcier','X-Bow':'Arc-X','Zap':'Zap'};
+const TYPES = {
+ Beatdown:['Un gros tank devant, des soutiens derrière','Il encaisse au début pour préparer une énorme attaque lente.'],
+ 'Bridge spam':['Des troupes rapides posées au pont',"Il te punit dès que tu manques d'élixir."],
+ Bait:['Des menaces qui craignent toutes le même sort','Il te fait gâcher ton petit sort, puis lance la carte que ce sort devait arrêter.'],
+ Cycle:['Des cartes très peu chères',"Il rejoue sa carte d'attaque plus souvent que tu ne la contres."],
+ 'Contrôle':["Défendre d'abord, grignoter ensuite",'Il gagne en contre-attaque ou aux sorts.'],
+ 'Siège':['Un bâtiment qui tire sur ta tour de loin','Il le pose près du pont, puis le protège.'],
+ Autre:['Pas de plan reconnu dans ses cartes','Souvent un mélange de deux types, ou un deck autour du Méga chevalier.']};
+// Pistes écrites pour le deck Ballon, Bûcheron, Squelette géant.
+const TIPS = {
+ Beatdown:"Garde la Tesla et le Mousquetaire pour le tank. Attaque l'autre voie quand il vient de le poser : il n'a plus d'élixir.",
+ 'Bridge spam':"Ballon et Bûcheron coûtent 9 élixirs à eux deux. Ne les joue ensemble que si tu as déjà arrêté sa première vague.",
+ Bait:'Garde le Fût à barbare pour le Fût à gobelins, jamais pour autre chose.',
+ Cycle:"Garde la Tesla pour sa carte d'attaque, et compte ses cartes pour l'avoir à temps.",
+ 'Contrôle':"N'envoie pas le Ballon dans une défense déjà en place. Attends que son bâtiment soit joué.",
+ 'Siège':'Envoie le Squelette géant ou le Ballon sur la voie où il pose son bâtiment.'};
+const COLORS = [['#d9481f','#fff'],['#ff8d70','#000'],['#ffcfc2','#000'],['#e2d2f8','#000'],['#af7cee','#000'],['#7434c9','#fff']];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const pct = x => Math.round(x * 100) + '\u00a0%';
+const dec = x => x.toFixed(1).replace('.', ',');
+const pl = (n, one, many = one + 's') => `${n} ${n > 1 ? many : one}`;
+const wins = a => a.filter(b => b.w), losses = a => a.filter(b => !b.w);
+const rate = a => a.length ? wins(a).length / a.length : 0;
+const mean = (a, k) => a.length ? a.reduce((s, b) => s + (b[k] ?? 0), 0) / a.length : 0;
+const wilson = a => { const n = a.length, p = rate(a), z = 1.96, d = 1 + z*z/n, c = (p + z*z/2/n)/d, e = z*Math.sqrt(p*(1-p)/n + z*z/4/n/n)/d; return [Math.max(0, c-e), Math.min(1, c+e)]; };
+
+let data;
+try {
+  const res = await fetch('data.json', {cache: 'no-cache'});
+  if (!res.ok) throw new Error(res.status);
+  data = await res.json();
+} catch {
+  $('app').innerHTML = '<h1>Combats introuvables</h1><p class="sub">Le fichier de données n\'a pas pu être chargé. Recharge la page dans quelques minutes.</p>';
+  throw new Error('data.json indisponible');
+}
+const name = key => FR[data.cards[key].n] || data.cards[key].n;
+const state = {p: 0, deck: 'now', days: '90', mode: 'c', type: null};
+
+/* Deck du moment : le plus joué sur les 20 derniers combats. */
+const currentDeck = list => {
+  const count = {};
+  list.slice(-20).forEach(b => count[b.dk] = (count[b.dk] || 0) + 1);
+  return Object.keys(count).sort((a, b) => count[b] - count[a])[0];
+};
+const shared = (a, b) => { const ids = k => data.decks[k].map(c => c.split('.')[0]); return ids(a).filter(c => ids(b).includes(c)).length; };
+
+const bar = (label, a, avg, attrs = '') => {
+  const tag = attrs ? 'button' : 'div';
+  if (!a.length) return `<${tag} class="row" ${attrs}><span>${label}</span><div class="track"></div><em>-</em><small>0</small></${tag}>`;
+  const [lo, hi] = wilson(a), c = a.length < MIN ? 'var(--n)' : hi < avg ? 'var(--x)' : lo > avg ? 'var(--vl)' : 'var(--n)';
+  return `<${tag} class="row" ${attrs}><span>${label}</span><div class="track"><i style="left:${avg*100}%"></i><u style="left:${lo*100}%;right:${100-hi*100}%;background:${c}"></u><s style="left:${rate(a)*100}%;background:${c}"></s></div><em style="color:${c}">${pct(rate(a))}</em><small>${a.length}</small></${tag}>`;
+};
+const head = label => `<div class="row head"><span>${label}</span><span><b style="font-weight:400">0 %</b><b style="font-weight:400">100 %</b></span><span>Gagnés</span><span>Combats</span></div>`;
+const progress = (label, n, goal, unit = 'combats') => `<div><span>${label}<em>${Math.min(n, goal)} / ${goal} ${unit}</em></span><span class="fill"><i style="width:${Math.min(100, n/goal*100)}%"></i></span></div>`;
+const verdict = (r, avg) => {
+  const l = losses(r), w = wins(r);
+  if (r.length < MIN || l.length < 8) return `${pl(r.length, 'combat')}, trop peu pour juger`;
+  if (rate(r) < avg) { const t = l.filter(b => !b.k).length / l.length; return t >= .5 ? 'Perdu de peu, à portée' : t <= .25 ? 'Vraiment dominé' : 'Difficile'; }
+  return w.filter(b => !b.k).length / w.length >= .45 ? 'Gagné, mais fragile' : 'Bien maîtrisé';
+};
+/* Fin de saison du mode classé : premier lundi du mois. */
+const seasonEnd = () => {
+  const now = new Date();
+  for (let m = 0; ; m++) {
+    const d = new Date(now.getFullYear(), now.getMonth() + m, 1);
+    d.setDate(1 + (8 - d.getDay()) % 7);
+    if (d > now) return Math.ceil((d - now) / 864e5);
+  }
+};
+
+function render() {
+  const P = data.players[state.p], now = currentDeck(P.battles);
+  const inMode = P.battles.filter(b => state.mode === 'd' || b.mo === state.mode);
+  const B = inMode.filter(b => (state.deck === 'all' || b.dk === now) && data.at - b.t < state.days * DAY);
+  const chip = (k, v, t) => `<button id="${k}-${v}" data-k="${k}" data-v="${v}" aria-pressed="${String(state[k]) === String(v)}">${t}</button>`;
+  const deck = now ? data.decks[now] : [];
+  const cost = deck.reduce((s, c) => s + (data.cards[c].c || 0), 0) / (deck.length || 1);
+  const days = seasonEnd();
+
+  let html = `${data.players.length > 1 ? `<nav class="filters" style="margin:0 0 20px" aria-label="Joueur"><div>${data.players.map((p, i) => chip('p', i, esc(p.name))).join('')}</div></nav>` : ''}
+<h1>${esc(P.name)}</h1>
+<p class="sub">${P.league ? `<b>${LEAGUES[P.league]}</b> en mode classé. ${P.best > P.league ? `Encore ${pl(P.best - P.league, 'ligue')} pour égaler ton record, ${LEAGUES[P.best]}.` : 'Ton record.'} Fin de saison dans ${pl(days, 'jour')}.` : ''}</p>
+<div class="deck">${deck.map(c => `<div class="card"><img src="${esc(data.cards[c].i)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('t');this.remove()"><i aria-label="${data.cards[c].c} élixirs">${data.cards[c].c ?? '?'}</i>${esc(name(c))}</div>`).join('')}</div>
+<div class="filters"><div>${chip('deck', 'now', `Ce deck (${dec(cost)} d'élixir)`)}${chip('deck', 'all', 'Tous mes decks')}</div><div>${chip('days', 90, '90 jours')}${chip('days', 30, '30 jours')}</div><div>${chip('mode', 'c', 'Mode classé')}${chip('mode', 't', 'Trophées')}${chip('mode', 'd', 'Les deux')}</div></div>`;
+
+  if (!B.length) {
+    $('app').innerHTML = html + `<div class="box"><h2>Aucun combat avec ces filtres</h2><p class="sub">${state.mode === 't' ? "Tu n'as pas joué sur la route des trophées depuis le début du suivi." : 'Élargis la période ou affiche tous tes decks.'}</p></div>`;
+    return;
+  }
+
+  const avg = rate(B), W = wins(B), L = losses(B), [lo, hi] = wilson(B);
+  const even = B.filter(b => b.lv !== null && Math.abs(b.lv) <= .25);
+  const measured = B.filter(b => b.k !== null), crushed = L.filter(b => b.k === 2), tightL = L.filter(b => b.k === 0), tightW = W.filter(b => b.k === 0);
+  const tight = tightL.length + tightW.length;
+  const byType = t => B.filter(b => b.a === t), types = Object.keys(TYPES).filter(t => byType(t).length);
+  const ownTips = ['Balloon', 'Lumberjack', 'Giant Skeleton'].every(n => deck.some(c => data.cards[c].n === n));
+  const tip = t => ownTips && state.deck === 'now' && TIPS[t] || '';
+
+  html += `<div class="kpi">
+<div><b>${pct(avg)}</b><span>de victoires sur ${pl(B.length, 'combat')}. Ton vrai niveau est entre ${pct(lo)} et ${pct(hi)}.</span></div>
+<div><b>${even.length ? pct(rate(even)) : '-'}</b><span>à niveaux de cartes égaux, sur ${pl(even.length, 'combat')}</span></div>
+<div><b>${L.length ? dec(mean(L, 'el')) : '-'}</b><span>élixir gaspillé par défaite${W.length ? `, contre ${dec(mean(W, 'el'))} par victoire` : ''}</span></div>
+<div><b>${L.length ? pct(L.filter(b => b.cr[1] - b.cr[0] === 1).length / L.length) : '-'}</b><span>de tes ${pl(L.length, 'défaite')} se jouent à une couronne d'écart</span></div></div><div class="grid">`;
+
+  /* À travailler en premier */
+  const cases = [...types.filter(t => t !== 'Autre').map(t => [`contre les decks ${t}`, byType(t), tip(t)]),
+    ['après deux défaites de suite', B.filter(b => b.ls > 1), 'Coupe la session après deux défaites : il n\'y a rien à apprendre, juste à arrêter.'],
+    ['après 23 h', B.filter(b => b.h > 22 || b.h < 5), 'Garde le classé pour plus tôt dans la soirée.'],
+    ['avec une tour moins haute que la sienne', B.filter(b => b.tw < 0), 'Monte ta troupe de tour en priorité.']];
+  const work = cases.map(c => [...c, (avg - rate(c[1])) * c[1].length]).filter(c => c[1].length >= MIN && c[3] >= 1).sort((a, b) => b[3] - a[3]).slice(0, 3);
+  if (work.length) {
+    html += `<section class="box top full"><h2>À travailler en premier</h2><p class="sub">Les cas qui te coûtent le plus de victoires par rapport à ta moyenne.</p><ol>${work.map(c => { const n = Math.round(c[3]); return `<li><strong>${n}</strong><b>${n > 1 ? 'victoires manquantes' : 'victoire manquante'} ${c[0]}</b>${wilson(c[1])[1] < avg ? '' : '<strong style="font-size:16px">À confirmer.</strong> '}${c[2]}</li>`; }).join('')}</ol></section>`;
+  } else {
+    const weak = B.filter(b => b.tw < 0), latest = B.at(-1), S = [];
+    if (L.length >= 5 && crushed.length / L.length >= .5) S.push([`${crushed.length} sur ${L.length}`, 'défaites sont écrasantes', `Tu ne perds pas de peu, tu te fais déborder. Regarde les replays de tes dernières et cherche quelle attaque passe à chaque fois.`]);
+    if (tight >= 3) S.push([`${tightW.length} sur ${tight}`, 'combats serrés gagnés', tightW.length > tightL.length ? 'Quand tu tiens en défense, tu gagnes le plus souvent. La défense est donc la priorité.' : 'Les fins de match te coûtent cher. Garde un sort pour finir.']);
+    if (weak.length > B.length / 2) S.push([`${weak.length} sur ${B.length}`, 'combats avec une tour moins haute que la sienne', latest.tw >= 0 ? "C'était un vrai handicap. C'est corrigé dans ton dernier combat : tes prochains résultats seront plus justes." : 'Ta tour a moins de vie et de dégâts. Monte ta troupe de tour en priorité.']);
+    if (S.length) html += `<section class="box top full"><h2>Premiers signaux</h2><p class="sub">À confirmer : ${pl(B.length, 'combat')}, c'est encore peu.</p><ol>${S.map(s => `<li><strong>${s[0]}</strong><b>${s[1]}</b>${s[2]}</li>`).join('')}</ol></section>`;
+  }
+
+  /* Types de decks */
+  const order = types.sort((a, b) => (a === 'Autre') - (b === 'Autre') || (rate(byType(a)) - rate(byType(b))) || byType(b).length - byType(a).length);
+  const detail = t => { const S = byType(t), e = S.filter(b => b.lv !== null && Math.abs(b.lv) <= .25), seen = {};
+    S.forEach(b => b.op.forEach(c => { const n = name(c); seen[n] = (seen[n] || 0) + 1; }));
+    const top = Object.entries(seen).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    return `<div class="more"><p><b>${TYPES[t][0]}.</b> ${TYPES[t][1]}</p>${tip(t) ? `<p><b>Piste :</b> ${tip(t)}</p>` : ''}<p>Cartes les plus croisées : ${top.map(c => `${esc(c[0])} (${c[1]})`).join(', ')}.</p>${e.length ? `<p>À niveaux de cartes égaux : ${pl(wins(e).length, 'victoire')} sur ${e.length}.</p>` : ''}<p>Derniers résultats, du plus ancien au plus récent : ${S.slice(-10).map(b => `<b style="color:${b.w ? 'var(--vl)' : 'var(--x)'}">${b.w ? 'V' : 'D'} ${b.cr.join('-')}</b>`).join(', ')}</p></div>`; };
+  html += `<section class="box full"><h2>Contre quel type de deck</h2><p class="sub">Le point est ton pourcentage de victoires, la barre autour la marge d'erreur, le trait blanc ta moyenne. Orange : tu perds nettement plus que d'habitude. Violet : nettement moins. Gris : trop tôt pour le dire. Touche une ligne pour le détail.</p>${head('Deck adverse')}${order.map((t, i) => bar(t, byType(t), avg, `id="t${i}" data-type="${t}" aria-expanded="${state.type === t}"`) + (state.type === t ? detail(t) : '')).join('')}</section>`;
+
+  /* Marge de victoire */
+  if (measured.length) {
+    const label = ['Défaite écrasante', 'Défaite nette', 'Défaite serrée', 'Victoire serrée', 'Victoire nette', 'Victoire écrasante'];
+    const piece = (r, w, k, i) => { const n = r.filter(b => b.w === w && b.k === k).length; return n ? `<i title="${label[i]} : ${n}" style="width:${n/r.length*100}%;background:${COLORS[i][0]};color:${COLORS[i][1]}">${n}</i>` : ''; };
+    const line = (t, r, v = verdict(r, avg)) => `<div class="split"><b>${t}</b><span>${v}</span><div class="bars"><div>${piece(r, false, 2, 0)}${piece(r, false, 1, 1)}${piece(r, false, 0, 2)}</div><div>${piece(r, true, 0, 3)}${piece(r, true, 1, 4)}${piece(r, true, 2, 5)}</div></div></div>`;
+    html += `<section class="box full"><h2>Serré ou écrasant ?</h2><p class="sub">On compare la vie restante des trois tours de chaque joueur à la fin. Moins de 15 points d'écart : serré. Plus de 40 : écrasant. Défaites à gauche, victoires à droite.</p>
+<div class="three"><div><b>${tightL.length} sur ${L.length}</b><span>défaites étaient serrées, donc à portée</span></div><div><b>${tight ? `${tightW.length} sur ${tight}` : '-'}</b><span>combats serrés gagnés</span></div><div><b>${W.filter(b => b.k === 2).length} contre ${crushed.length}</b><span>victoires écrasantes contre défaites écrasantes</span></div></div>
+<div class="key">${COLORS.map((c, i) => `<span style="--c:${c[0]}">${label[i]}</span>`).join('')}</div>${line('Tous les combats', measured, pl(measured.length, 'combat'))}${order.map(t => line(t, byType(t).filter(b => b.k !== null))).join('')}</section>`;
+  }
+
+  /* Cartes adverses */
+  const seen = {};
+  B.forEach(b => new Set(b.op.map(name)).forEach(n => (seen[n] ??= []).push(b)));
+  const ranked = Object.entries(seen).sort((a, b) => rate(a[1]) - rate(b[1])), known = ranked.filter(c => c[1].length >= MIN);
+  const most = Object.entries(seen).sort((a, b) => b[1].length - a[1].length)[0];
+  const locks = [];
+  if (known.length >= 2) {
+    const bad = known.filter(c => rate(c[1]) < avg).slice(0, 5), good = known.filter(c => rate(c[1]) >= avg).slice(-5).reverse();
+    html += [['Les cartes qui te battent', bad], ['Les cartes que tu bats', good]].filter(x => x[1].length).map(x => `<section class="box"><h2>${x[0]}</h2><p class="sub">Tes victoires quand l'adversaire a cette carte.</p>${head('Carte adverse')}${x[1].map(c => bar(esc(c[0]), c[1], avg)).join('')}</section>`).join('');
+  } else locks.push(progress(`Cartes qui te battent. La plus croisée : ${esc(most[0])}`, most[1].length, MIN));
+
+  /* Mental */
+  const tilt = B.filter(b => b.ls > 0);
+  if (tilt.length >= MIN) html += `<section class="box"><h2>Le mental</h2><p class="sub">Tes victoires selon les combats d'avant, dans la même session. Une pause de 30 minutes en ouvre une nouvelle.</p>${head('Moment')}${bar('Départ ou victoire', B.filter(b => !b.ls), avg)}${bar('Après 1 défaite', B.filter(b => b.ls === 1), avg)}${bar('Après 2 et plus', B.filter(b => b.ls > 1), avg)}${bar('Avant 20 h', B.filter(b => b.h >= 5 && b.h < 20), avg)}${bar('De 20 h à 23 h', B.filter(b => b.h > 19 && b.h < 23), avg)}${bar('Après 23 h', B.filter(b => b.h > 22 || b.h < 5), avg)}</section>`;
+  else locks.push(progress('Le mental : tes combats joués juste après une défaite', tilt.length, MIN));
+
+  /* Niveaux */
+  const under = B.filter(b => b.tw < 0), same = B.filter(b => b.tw >= 0 && b.tw !== null);
+  if (under.length >= MIN || same.length >= MIN) html += `<section class="box"><h2>L'écart de niveau des tours</h2><p class="sub">Une tour moins haute a moins de vie et fait moins de dégâts.</p>${head('Ta tour')}${bar('Moins haute', under, avg)}${bar('Égale ou plus', same, avg)}</section>`;
+  else locks.push(progress('Effet de ta tour montée au niveau de la sienne', same.length, MIN));
+
+  /* Changement de deck */
+  const pool = {};
+  inMode.forEach(b => (pool[b.dk] ??= []).push(b));
+  const previous = Object.keys(pool).filter(k => k !== now && pool[k].length >= MIN && shared(k, now) >= 5).sort((a, b) => pool[b].at(-1).t - pool[a].at(-1).t)[0];
+  if (previous && pool[now]?.length >= MIN) {
+    const a = pool[previous], b = pool[now], d = rate(b) - rate(a), e = 1.96 * Math.sqrt(rate(a)*(1-rate(a))/a.length + rate(b)*(1-rate(b))/b.length), all = rate([...a, ...b]);
+    const base = k => data.decks[k].map(name), out = base(previous).filter(c => !base(now).includes(c)), inn = base(now).filter(c => !base(previous).includes(c));
+    html += `<section class="box"><h2>As-tu bien fait de changer de deck ?</h2><p class="sub">${out.length ? `Sorti : ${esc(out.join(', '))}. Entré : ${esc(inn.join(', '))}.` : 'Mêmes cartes, évolutions différentes.'}</p>${head('Version')}${bar('Avant', a, all)}${bar('Maintenant', b, all)}<p style="margin-top:10px;font-weight:700">${Math.abs(d) < .005 ? 'Aucune différence pour le moment.' : Math.abs(d) < e ? `${d < 0 ? '-' : '+'}${Math.round(Math.abs(d)*100)} points, mais l'écart peut venir du hasard.` : d > 0 ? `Oui : +${Math.round(d*100)} points.` : `Non : -${Math.round(-d*100)} points.`}</p></section>`;
+  }
+
+  /* Forme */
+  if (B.length > FORM) {
+    const y = B.slice(FORM - 1).map((_, i) => rate(B.slice(i, i + FORM))), mn = Math.min(...y, avg) - .03, mx = Math.max(...y, avg) + .03, Y = v => 150 - (v - mn) / (mx - mn) * 140;
+    html += `<section class="box"><h2>Ta forme</h2><p class="sub">Tes victoires sur ${FORM} combats glissants. En pointillé, ta moyenne.</p><svg viewBox="0 0 400 160" style="width:100%" role="img" aria-label="De ${pct(y[0])} à ${pct(y.at(-1))}"><line x1="0" x2="400" y1="${Y(avg)}" y2="${Y(avg)}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="4 5"/><polyline points="${y.map((v, i) => `${(3 + i/Math.max(1, y.length-1)*390).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#af7cee" stroke-width="3" stroke-linejoin="round"/><circle cx="393" cy="${Y(y.at(-1))}" r="6" fill="#fff"/></svg><p>Plus bas ${pct(Math.min(...y))}, plus haut ${pct(Math.max(...y))}, <b>maintenant ${pct(y.at(-1))}</b></p></section>`;
+  } else locks.push(progress('Ta courbe de forme', B.length, FORM + 1));
+  if (!work.length) { const c = [...cases].sort((a, b) => b[1].length - a[1].length)[0]; locks.unshift(progress(`Quoi travailler en premier. Le cas le plus avancé : ${c[0]}`, c[1].length, MIN)); }
+
+  /* Derniers combats */
+  const when = new Intl.DateTimeFormat('fr-FR', {timeZone: 'Europe/Paris', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+  html += `<section class="box"><h2>Derniers combats</h2><ul class="last">${B.slice(-8).reverse().map(b => `<li><strong style="background:${b.w ? 'var(--vl)' : 'var(--x)'}" aria-label="${b.w ? 'Victoire' : 'Défaite'} ${b.cr.join(' à ')}">${b.cr.join('-')}</strong><span>${b.a === 'Autre' ? 'Type non reconnu' : b.a}<small>${when.format(b.t * 1000)}</small></span><em>${b.k === null ? '' : ['Serré', 'Net', 'Écrasant'][b.k]}</em></li>`).join('')}</ul></section>`;
+  if (locks.length) html += `<section class="box"><h2>Bientôt débloqué</h2><p class="sub">Ces analyses attendent assez de combats pour ne pas te raconter n'importe quoi.</p><div class="lock">${locks.join('')}</div></section>`;
+  html += `<details class="box full"><summary>Les types de decks en clair</summary><div class="types">${Object.keys(TYPES).filter(t => t !== 'Autre').map(t => `<div><b>${t}</b><strong>${TYPES[t][0]}</strong><span>${TYPES[t][1]}</span></div>`).join('')}</div></details></div>`;
+  const duel = P.others.duel;
+  html += `<footer>${duel ? `<p>À part, en mode Duel du jeu : ${pl(duel[1], 'victoire')} sur ${pl(duel[0], 'combat')}.</p>` : ''}${P.gaps ? `<p>${pl(P.gaps, 'trou possible', 'trous possibles')} dans la collecte.</p>` : ''}<p>Dernière mise à jour : ${when.format(data.at * 1000)}. Projet de fan, non affilié à Supercell et non approuvé par Supercell.</p></footer>`;
+  $('app').innerHTML = html;
+}
+
+$('app').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.type) state.type = state.type === b.dataset.type ? null : b.dataset.type;
+  else { state[b.dataset.k] = b.dataset.v; state.type = null; }
+  const {id} = b;
+  render();
+  $(id)?.focus({preventScroll: true});
+});
+if (data.players.length) render();
+else $('app').innerHTML = '<h1>Aucun combat enregistré</h1><p class="sub">La première collecte n\'a pas encore tourné.</p>';
+</script>
+</body>
+</html>

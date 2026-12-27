@@ -3,8 +3,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from analysis import deck_type, session_ranks
 from build_db import build
-from collect import read_jsonl, run
+from collect import ROOT, read_jsonl, run
+from export_site import export
 
 TAG = "2PGQ9QQQP"
 
@@ -80,6 +82,38 @@ class StatsTest(unittest.TestCase):
         self.assertNotIn("C40", duo[0])
         self.assertEqual(db.execute("SELECT battles, win_rate FROM opponent_card_stats WHERE opp_card='C20' "
                                     "AND mode='ladder' ORDER BY battles DESC").fetchone(), (2, 50.0))
+
+    def test_vrais_combats_du_debrief(self):
+        """Valeurs calculées à la main sur les 16 combats classés du 19 au 27 décembre 2026."""
+        db = build(ROOT / "data", Path(self.tmp.name) / "t.db")
+        self.addCleanup(db.close)
+        where = "FROM battles WHERE player=? AND mode='classe' AND time < '20261227T1433'"
+        levels = dict(((r, k), n) for r, k, n in db.execute(
+            f"SELECT result, margin_level, COUNT(*) {where} GROUP BY 1, 2", (TAG,)))
+        self.assertEqual(levels, {("win", 0): 3, ("win", 2): 2, ("loss", 0): 1, ("loss", 1): 2, ("loss", 2): 8})
+        leaks = db.execute(f"SELECT result, ROUND(AVG(leaked), 1), ROUND(AVG(opp_leaked), 1) {where} "
+                           "GROUP BY 1 ORDER BY 1", (TAG,)).fetchall()
+        self.assertEqual(leaks, [("loss", 7.3, 1.0), ("win", 3.9, 9.8)])
+        self.assertEqual(db.execute(f"SELECT COUNT(*) {where} AND opp_type='Autre'", (TAG,)).fetchone()[0], 5)
+
+    def test_type_de_deck(self):
+        def deck(*names, cost=3):
+            return [{"name": n, "elixirCost": cost} for n in names]
+        self.assertEqual(deck_type(deck("X-Bow", "Golem")), "Siège")
+        self.assertEqual(deck_type(deck("Goblin Barrel", "Princess")), "Bait")
+        self.assertEqual(deck_type(deck("Hog Rider", cost=5)), "Autre")
+
+    def test_session(self):
+        rows = [("20261201T100000.000Z", "loss"), ("20261201T100500.000Z", "loss"),
+                ("20261201T101000.000Z", "win"), ("20261201T110000.000Z", "loss")]
+        self.assertEqual(session_ranks(rows), [(1, 0), (2, 1), (3, 2), (1, 0)])
+
+    def test_export(self):
+        self.collect([battle(1), battle(2, kind="trail")])
+        db = build(self.data, Path(self.tmp.name) / "t.db")
+        self.addCleanup(db.close)
+        player = export(db, self.data, {})["players"][0]
+        self.assertEqual((player["name"], len(player["battles"]), player["others"]), ("T", 1, {"autre": [1, 1]}))
 
 
 if __name__ == "__main__":

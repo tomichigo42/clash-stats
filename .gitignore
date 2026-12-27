@@ -1,3 +1,4 @@
 clash.db
 __pycache__/
 .env
+site/data.json

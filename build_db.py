@@ -3,9 +3,11 @@ import json
 import sqlite3
 from pathlib import Path
 
+from analysis import (deck_type, margin_level, session_ranks, tower_from_max, tower_life,
+                      tower_troop)
 from collect import ROOT, battle_key, read_jsonl
 
-MODES = {"PvP": "ladder", "pathOfLegend": "classe"}
+MODES = {"PvP": "ladder", "pathOfLegend": "classe", "competitiveDuel": "duel"}
 
 SCHEMA = """
 CREATE TABLE battles (
@@ -13,10 +15,13 @@ CREATE TABLE battles (
   mode TEXT, result TEXT, crowns INTEGER, opp_crowns INTEGER,
   trophies INTEGER, trophy_change INTEGER, opp_trophies INTEGER,
   deck_id TEXT, opp_tag TEXT, opp_deck_id TEXT, level_gap REAL,
+  league INTEGER, life REAL, opp_life REAL, margin REAL, margin_level INTEGER,
+  leaked REAL, opp_leaked REAL, tower TEXT, opp_tower TEXT, tower_gap INTEGER,
+  opp_type TEXT, session_rank INTEGER, losses_before INTEGER,
   UNIQUE (player, key));
 CREATE TABLE battle_cards (
   battle_id INTEGER REFERENCES battles(id), side TEXT, card_id INTEGER, name TEXT,
-  evolution INTEGER, level INTEGER, max_level INTEGER);
+  evolution INTEGER, level INTEGER, max_level INTEGER, cost INTEGER, icon TEXT);
 CREATE TABLE decks (deck_id TEXT PRIMARY KEY, cards TEXT);
 CREATE TABLE profiles (player TEXT, at TEXT, name TEXT, trophies INTEGER,
   best_trophies INTEGER, ranked TEXT);
@@ -52,6 +57,20 @@ def from_max(cards):
     return sum(gaps) / len(gaps) if gaps else None
 
 
+def icon(card):
+    urls = card.get("iconUrls") or {}
+    wanted = {1: "evolutionMedium", 2: "heroMedium"}.get(card.get("evolutionLevel"), "medium")
+    return urls.get(wanted) or urls.get("medium")
+
+
+def number_sessions(db):
+    for (player,) in db.execute("SELECT DISTINCT player FROM battles").fetchall():
+        rows = db.execute("SELECT id, time, result FROM battles WHERE player=? ORDER BY time", (player,)).fetchall()
+        ranks = session_ranks([row[1:] for row in rows])
+        db.executemany("UPDATE battles SET session_rank=?, losses_before=? WHERE id=?",
+                       [(*rank, row[0]) for rank, row in zip(ranks, rows)])
+
+
 def insert_battle(db, player, battle):
     team, opps = battle.get("team") or [], battle.get("opponent") or []
     if not team or not opps:
@@ -68,18 +87,29 @@ def insert_battle(db, player, battle):
                            for c in sides[side])
             db.execute("INSERT OR IGNORE INTO decks VALUES (?, ?)", (did, ", ".join(names)))
     a, b = from_max(sides["me"]), from_max(sides["opp"])
+    result = "win" if mine > theirs else "loss" if mine < theirs else "draw"
+    ta, tb = tower_from_max(me), tower_from_max(opp)
+    single = len(team) == 1 and mode != "duel"  # duel et 2v2 : tours non comparables
+    life, opp_life = (tower_life(me), tower_life(opp)) if single else (None, None)
+    margin = life - opp_life if single else None
     cur = db.execute(
-        "INSERT OR IGNORE INTO battles VALUES (NULL,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        "INSERT OR IGNORE INTO battles VALUES (NULL" + ",?" * 27 + ",NULL,NULL)",
         (player, battle_key(battle), battle["battleTime"], battle.get("type"),
          (battle.get("gameMode") or {}).get("name"), mode,
-         "win" if mine > theirs else "loss" if mine < theirs else "draw", mine, theirs,
+         result, mine, theirs,
          me.get("startingTrophies"), me.get("trophyChange"), opp.get("startingTrophies"),
          ids["me"], opp.get("tag"), ids["opp"],
-         None if a is None or b is None else a - b))
+         None if a is None or b is None else a - b,
+         battle.get("leagueNumber"), life, opp_life, margin,
+         None if margin is None or result == "draw" else margin_level(margin, result == "win"),
+         me.get("elixirLeaked"), opp.get("elixirLeaked"),
+         tower_troop(me).get("name"), tower_troop(opp).get("name"),
+         None if ta is None or tb is None else ta - tb,
+         deck_type(sides["opp"]) if ids["opp"] else None))
     if cur.rowcount:
-        db.executemany("INSERT INTO battle_cards VALUES (?,?,?,?,?,?,?)", [
+        db.executemany("INSERT INTO battle_cards VALUES (?,?,?,?,?,?,?,?,?)", [
             (cur.lastrowid, side, c["id"], c["name"], c.get("evolutionLevel", 0),
-             c.get("level"), c.get("maxLevel")) for side, cards in sides.items() for c in cards])
+             c.get("level"), c.get("maxLevel"), c.get("elixirCost"), icon(c)) for side, cards in sides.items() for c in cards])
 
 
 def build(data, target):
@@ -89,6 +119,7 @@ def build(data, target):
     for path in sorted((data / "battles").glob("*/*.jsonl")):
         for battle in read_jsonl(path):
             insert_battle(db, path.parent.name, battle)
+    number_sessions(db)
     for path in sorted((data / "profiles").glob("*.jsonl")):
         db.executemany("INSERT INTO profiles VALUES (?,?,?,?,?,?)", [
             (path.stem, r["at"], r.get("name"), r.get("trophies"), r.get("bestTrophies"),
