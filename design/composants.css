@@ -1,0 +1,112 @@
+/* Arène : composants. Les valeurs viennent de tokens.css. */
+*{box-sizing:border-box}
+.decor{color:var(--blanc);font:500 15px/1.5 var(--font-texte);background-color:var(--nuit-700);
+ background-image:linear-gradient(180deg,rgba(36,70,168,.9),rgba(22,40,110,.55) 55%,rgba(12,22,64,.9)),
+ linear-gradient(45deg,rgba(255,255,255,.08) 25%,transparent 25% 75%,rgba(255,255,255,.08) 75%),
+ linear-gradient(-45deg,rgba(255,255,255,.08) 25%,transparent 25% 75%,rgba(255,255,255,.08) 75%);
+ background-size:auto,44px 44px,44px 44px}
+.cerne{font-family:var(--font-titre);font-weight:400;color:var(--blanc);-webkit-text-stroke:4px var(--encre);paint-order:stroke fill;text-shadow:0 3px 0 var(--encre);letter-spacing:.01em}
+.cerne.fin{-webkit-text-stroke-width:3px;text-shadow:0 2px 0 var(--encre)}
+.ico{width:1.5em;height:1.5em;flex:none;display:inline-block;vertical-align:middle}
+/* Teintes : une surface = face, reflet, tranche */
+.t-or{--f:var(--or);--h:var(--or-clair);--b:var(--or-fonce)}
+.t-bleu{--f:var(--bleu);--h:var(--bleu-clair);--b:var(--bleu-fonce)}
+.t-rouge{--f:var(--rouge);--h:var(--rouge-clair);--b:var(--rouge-fonce)}
+.t-vert{--f:var(--vert);--h:var(--vert-clair);--b:var(--vert-fonce)}
+.t-violet{--f:var(--violet);--h:var(--violet-clair);--b:var(--violet-fonce)}
+.t-gris{--f:var(--gris);--h:var(--clair-2);--b:var(--gris-fonce)}
+/* Bouton */
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:7px 20px 11px;border:3px solid var(--encre);border-radius:var(--rayon-m);
+ background:var(--f);box-shadow:inset 0 3px 0 var(--h),inset 0 -6px 0 var(--b),0 4px 0 rgba(8,12,34,.55);cursor:pointer;font-size:19px;line-height:1.1;text-decoration:none;transition:transform .08s}
+.btn:active{transform:translateY(3px) scale(.97)}
+.btn:focus-visible,.onglet:focus-visible,.capsule button:focus-visible{outline:3px solid var(--blanc);outline-offset:3px}
+.btn.grand{min-height:64px;padding:10px 30px 16px;font-size:26px}
+.btn.petit{min-height:44px;padding:4px 14px 9px;font-size:16px}
+.btn[disabled]{cursor:not-allowed}
+.btn.large{width:100%}
+/* Capsule de combat */
+.capsule{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:8px;padding:8px;border-radius:var(--rayon-rond);border:3px solid var(--encre);
+ background:var(--rouge);box-shadow:inset 0 0 0 4px var(--or),inset 0 0 0 6px var(--rouge-fonce),0 5px 0 rgba(8,12,34,.6)}
+.capsule .btn{min-height:62px;flex-direction:column;gap:2px;padding:6px 8px 12px;font-size:23px}
+.capsule .btn small{font:600 13px/1.2 var(--font-texte);-webkit-text-stroke:0;text-shadow:none;color:var(--encre)}
+.medaillon{appearance:none;padding:0;width:62px;height:62px;border-radius:50%;border:3px solid var(--encre);display:grid;place-items:center;background:var(--f,var(--bleu));box-shadow:inset 0 0 0 3px var(--h,var(--bleu-clair));font-size:24px;position:relative;cursor:pointer}
+/* Bandeau et ruban */
+.bandeau{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px 56px;text-align:center;background:var(--f,var(--braise));border-block:4px solid var(--or);box-shadow:0 -2px 0 var(--or-fonce),0 2px 0 var(--or-fonce),0 6px 0 rgba(8,12,34,.4);font-size:21px;line-height:1.15}
+.bandeau .btn{position:absolute;right:8px}
+.ruban{position:relative;width:max-content;max-width:calc(100% - 48px);margin:0 auto;padding:8px 26px 10px;background:var(--f,var(--violet));box-shadow:inset 0 3px 0 var(--h,var(--violet-clair));font-size:21px;line-height:1.15;text-align:center;z-index:0}
+.ruban::before,.ruban::after{content:"";position:absolute;z-index:-1;top:9px;bottom:-9px;width:34px;background:var(--b,var(--violet-fonce))}
+.ruban::before{left:-22px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,38% 50%)}
+.ruban::after{right:-22px;clip-path:polygon(0 0,100% 0,62% 50%,100% 100%,0 100%)}
+.filet{display:flex;align-items:center;gap:12px;font-size:17px;line-height:1.2}
+.filet::before,.filet::after{content:"";flex:1;height:2px;background:rgba(255,255,255,.28)}
+/* Ticket */
+.ticket{--souche:92px;display:grid;grid-template-columns:1fr var(--souche);min-height:104px;padding:4px;background:var(--or);filter:drop-shadow(0 4px 0 rgba(8,12,34,.55));color:var(--blanc);text-decoration:none;
+ -webkit-mask:radial-gradient(circle 7px at 100% 50%,transparent 98%,#000) 0 0/100% 26px;mask:radial-gradient(circle 7px at 100% 50%,transparent 98%,#000) 0 0/100% 26px;border-radius:var(--rayon-m)}
+.ticket>.corps-t{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;padding:10px 12px;border-radius:8px 0 0 8px;background:linear-gradient(105deg,var(--b),var(--f) 75%);box-shadow:inset 0 3px 0 rgba(255,255,255,.22)}
+.ticket>.souche{display:grid;place-items:center;font-size:36px;border-left:3px dashed var(--encre);background:var(--f);box-shadow:inset 0 0 0 40px rgba(255,255,255,.22);padding-right:8px}
+.ticket .cerne{font-size:21px;line-height:1.1}
+.ticket.verrou{background:var(--gris-fonce)}
+.puce{display:inline-flex;align-items:center;gap:5px;width:max-content;max-width:100%;padding:3px 9px;border-radius:var(--rayon-s);background:rgba(12,18,48,.72);font:600 13px/1.4 var(--font-texte);color:var(--blanc)}
+/* Popup */
+.popup{border:3px solid var(--encre);border-radius:var(--rayon-l);background:var(--clair);color:var(--encre);box-shadow:0 6px 0 rgba(8,12,34,.6);font:500 15px/1.5 var(--font-texte)}
+.popup>header{position:relative;margin:14px -9px 0;border:3px solid var(--encre);background:var(--f,var(--bleu));box-shadow:inset 0 4px 0 var(--or),inset 0 -4px 0 var(--or);padding:13px 56px;text-align:center;font-size:21px;line-height:1.15}
+.popup>.coiffe{display:grid;place-items:center;height:70px;font-size:68px;margin-bottom:-14px;background:linear-gradient(var(--bleu),var(--bleu-clair));border-radius:15px 15px 0 0}
+.popup>.coiffe .ico{margin-top:-34px;position:relative;z-index:1}
+.popup>.contenu{padding:16px}
+.retrait{background:var(--clair-2);border-radius:var(--rayon-m);padding:12px}
+.fermer{position:absolute;right:9px;top:50%;translate:0 -50%;width:44px;height:36px;padding:0 0 3px;min-height:0;font-size:18px;border-width:2px}
+/* Carte */
+.cartes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.carte{position:relative;border:3px solid var(--encre);border-radius:9px;background:var(--b);box-shadow:inset 0 0 0 3px var(--h),0 3px 0 rgba(8,12,34,.55);overflow:visible}
+.carte .image{display:grid;place-items:center;aspect-ratio:.92;margin:4px 4px 0;border-radius:4px 4px 0 0;background:radial-gradient(circle at 50% 38%,var(--h),var(--f) 75%);font-size:34px;overflow:hidden}
+.carte .image img{width:100%;height:100%;object-fit:contain}
+.carte .pied{display:block;margin:0 4px 4px;padding:4px 2px 5px;text-align:center;background:var(--nuit-900);border-radius:0 0 4px 4px;font:400 16px/1 var(--font-titre);color:var(--blanc)}
+.elixir{position:absolute;left:-7px;top:-8px;width:28px;height:28px;display:grid;place-items:center;border:2.5px solid var(--encre);border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:#c632d6;font:400 15px/1 var(--font-titre);color:var(--blanc);z-index:1}
+/* Jauge et mission */
+.jauge{position:relative;height:24px;border:2.5px solid var(--encre);border-radius:var(--rayon-s);background:var(--nuit-900);overflow:hidden}
+.jauge>i{position:absolute;inset:0 auto 0 0;width:var(--v,0%);background:var(--f,var(--or));box-shadow:inset 0 4px 0 var(--h,var(--or-clair))}
+.jauge>b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;line-height:1}
+.mission{display:grid;grid-template-columns:44px 1fr 76px;align-items:center;gap:10px;border:3px solid var(--encre);border-radius:var(--rayon-m);background:var(--clair);color:var(--encre);box-shadow:inset 0 -4px 0 var(--clair-2),0 3px 0 rgba(8,12,34,.5);padding-left:10px;min-height:74px;overflow:hidden}
+.mission p{margin:0 0 5px;font:600 14px/1.25 var(--font-texte)}
+.mission>.ico{font-size:28px}
+.mission .gain{align-self:stretch;display:grid;place-content:center;justify-items:center;background:var(--or);clip-path:polygon(14px 0,100% 0,100% 100%,0 100%);padding-left:10px;font:400 20px/1 var(--font-titre)}
+.mission .gain small{font:600 13px/1.3 var(--font-texte)}
+.mission.faite{background:var(--nuit-900);color:var(--brume);box-shadow:0 3px 0 rgba(8,12,34,.5)}
+.mission.faite p{margin:0}
+.mission.faite .gain{background:var(--vert);color:var(--encre)}
+/* Ligne de classement */
+.rang{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;min-height:62px;padding:6px 10px 10px 8px;border:3px solid var(--encre);border-radius:var(--rayon-m);background:var(--clair);color:var(--encre);box-shadow:inset 0 -4px 0 var(--clair-2),0 3px 0 rgba(8,12,34,.5)}
+.rang .place{width:40px;height:42px;display:grid;place-items:center;background:var(--f,var(--gris));clip-path:polygon(0 0,100% 0,100% 74%,50% 100%,0 74%);font-size:20px;line-height:1;padding-bottom:6px}
+.rang strong{display:block;font:400 18px/1.15 var(--font-titre)}
+.rang small{font:600 13px/1.3 var(--font-texte);color:var(--gris-fonce)}
+.rang .pts{display:flex;align-items:center;gap:6px;font:400 22px/1 var(--font-titre)}
+.rang.toi{background:var(--bleu-fonce);color:var(--blanc);box-shadow:inset 0 3px 0 var(--bleu),inset 0 -4px 0 rgba(0,0,0,.25),0 3px 0 rgba(8,12,34,.5)}
+.rang.toi small{color:var(--brume)}
+/* Affiche de duel */
+.affiche{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:190px;overflow:hidden;border-block:4px solid var(--or);background:var(--bleu);isolation:isolate}
+.affiche::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,rgba(16,19,31,.28) 24%,transparent 27%) 0 0/9px 9px,var(--rouge);clip-path:polygon(57% 0,100% 0,100% 100%,43% 100%)}
+.affiche::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--blanc);clip-path:polygon(56% 0,58% 0,44% 100%,42% 100%)}
+.camp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 8px;text-align:center;min-width:0}
+.camp .nom{font-size:20px;line-height:1.1;max-width:100%;overflow-wrap:anywhere}
+.camp .score{font-size:56px;line-height:1}
+.vs{position:absolute;left:50%;top:50%;translate:-50% -50%;font-size:34px;line-height:1;color:var(--or)!important;rotate:-6deg}
+/* Barre d'onglets */
+.onglets{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--ardoise);border-top:3px solid var(--encre);box-shadow:inset 0 3px 0 rgba(255,255,255,.18)}
+.onglet{appearance:none;position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:66px;padding:6px 2px;border:0;border-right:2px solid var(--encre);background:none;color:var(--blanc);font:600 13px/1.1 var(--font-texte);cursor:pointer;text-decoration:none}
+.onglet:last-child{border:0}.onglet .ico{font-size:22px}
+.onglet[aria-current]{background:linear-gradient(var(--or-clair),var(--or));color:var(--encre);font:400 16px/1.1 var(--font-titre);margin-top:-9px;border-top:3px solid var(--encre);border-radius:9px 9px 0 0}
+.onglet[aria-current] .ico{font-size:28px}
+.pastille{position:absolute;top:2px;right:8px;min-width:22px;height:22px;padding:0 5px;display:grid;place-items:center;border:2px solid var(--encre);border-radius:var(--rayon-s);background:var(--rouge);font:400 14px/1 var(--font-titre);color:var(--blanc)}
+/* Plaque joueur */
+.plaque{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;padding:8px 10px;border:3px solid var(--encre);border-radius:var(--rayon-m);background:linear-gradient(90deg,var(--nuit-900),var(--bleu-fonce));box-shadow:inset 0 2px 0 rgba(255,255,255,.2)}
+.plaque .cerne{font-size:20px;line-height:1.1}.plaque small{display:block;font:600 13px/1.3 var(--font-texte);color:var(--brume)}
+.compteur{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border:2px solid var(--encre);border-radius:var(--rayon-s);background:var(--nuit-900);font:400 17px/1 var(--font-titre);color:var(--or-clair)}
+/* Suite de combats */
+.suite{display:flex;flex-wrap:wrap;gap:5px}
+.suite span{width:30px;height:32px;display:grid;place-items:center;border:2.5px solid var(--encre);border-radius:var(--rayon-s);background:var(--f);box-shadow:inset 0 2px 0 var(--h),inset 0 -3px 0 var(--b);font-size:16px;line-height:1}
+/* Écusson de ligue */
+.ecusson{position:relative;display:grid;justify-items:center;width:88px}
+.ecusson svg{width:80px;height:88px}
+.ecusson .cerne{position:absolute;top:24px;font-size:30px;line-height:1}
+.ecusson.verrou{filter:grayscale(1) brightness(.75)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
