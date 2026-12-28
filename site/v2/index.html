@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3a2612">
+<title>Clash stats, proposition médiévale</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* Règles : matières réelles, angles droits, biseaux durs de 2 px, ombres sans flou. */
+:root{color-scheme:light;--encre:#241505;--brun:#4d3617;--win:#2f7d1f;--loss:#a3221a;--unite:#0b5f8a;--bat:#a4461a;--tech:#2f5f2c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#c99f66 url(papier.jpg);color:var(--encre);font:16px/1.5 Merriweather,Georgia,serif;font-variant-numeric:tabular-nums lining-nums;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}button{font:inherit;color:inherit;cursor:pointer;border:0;padding:0;background:none;text-align:left}
+h2{font-size:21px;line-height:1.25;font-weight:900}h3{font-size:17px;line-height:1.3;font-weight:900}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}
+.top{background:#4a3018 url(bois.jpg);border-bottom:4px solid #1c1006;box-shadow:inset 0 2px #8a6236;color:#fff}
+.top .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:10px}
+.who{display:flex;gap:10px;align-items:center;min-height:48px;font-weight:900;font-size:19px;line-height:1.2;text-shadow:2px 2px #000}.who small{display:block;font-size:13px;font-weight:400}
+.res{display:flex;justify-content:flex-end;gap:4px}.res span{display:flex;align-items:center;gap:4px;background:#1a0f05;box-shadow:inset 2px 2px #000,inset -2px -2px #7d5a31;padding:4px 6px 4px 4px;font-weight:700;font-size:14px;white-space:nowrap}.res svg{width:17px;height:17px}@media(min-width:480px){.res{gap:8px}.res span{font-size:16px;padding:6px 12px 6px 8px;gap:8px}}
+section{padding:20px 0;border-bottom:4px solid var(--brun)}section:nth-of-type(even){background:#3a21002e}
+section>.wrap>p,.txt{font-size:15px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 14px;background:#6d5a3f;color:#fff;font-weight:700;font-size:15px;line-height:1.25;text-shadow:1px 1px #000;box-shadow:inset 2px 2px #a8926c,inset -2px -2px #33270f,0 0 0 2px #1c1006}
+.btn[aria-pressed=true],.btn[aria-expanded=true]{background:#2f4f1c;box-shadow:inset 2px 2px #16260c,inset -2px -2px #6f8f4a,0 0 0 2px #1c1006}.btn.go{background:#8c2418;box-shadow:inset 2px 2px #d0705c,inset -2px -2px #420c06,0 0 0 2px #1c1006}.btn:disabled{opacity:.55;cursor:default}
+.set{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:900;padding:0}fieldset .set{margin-top:8px}
+.bas{position:fixed;inset:auto 0 0;z-index:5;background:#6b6358 url(pierre.jpg);border-top:4px solid #1f1b16;box-shadow:inset 0 2px #b9b0a0;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.bas div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:460px;margin:auto;padding:0 14px}
+.bas button{position:relative;height:66px;display:grid;justify-items:center;align-content:center;gap:2px;background:#4b3a22;color:#fff;font-size:14px;font-weight:700;text-shadow:1px 1px #000;box-shadow:inset 2px 2px #9c8358,inset -2px -2px #1f1608,0 0 0 2px #15110b}
+.bas button[aria-current=page]{background:#2f4f1c;box-shadow:inset 2px 2px #14230a,inset -2px -2px #6f8f4a,0 0 0 2px #15110b}.bas svg{width:30px;height:30px}.bas em{position:absolute;right:6px;top:5px;min-width:22px;background:#a3221a;font-style:normal;text-align:center;font-size:13px;line-height:22px}
+/* Face-à-face */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:start}.vs{align-self:center;font-weight:900;font-size:19px;text-align:center}.vs small{display:block;font-size:13px;font-weight:700}
+.fanion{position:relative;color:#fff;text-align:center;padding:12px 6px 34px;text-shadow:2px 2px #000;clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),50% 100%,0 calc(100% - 24px));background:var(--c);box-shadow:inset 0 6px #0005,inset 5px 0 #ffffff3d,inset -5px 0 #0004}
+.fanion b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.fanion strong{display:block;font-size:46px;line-height:1.15;font-weight:900}.fanion small{font-size:13px}.fanion svg{height:44px;margin:0 auto 4px;display:block}
+.cri{font-size:21px;font-weight:900;line-height:1.3;text-align:center;margin-top:12px}.cri small{display:block;font-size:15px;font-weight:400;margin-top:2px}
+.carte{background:#20170c;box-shadow:inset 2px 2px #000,inset -2px -2px #7d5a31;margin-top:12px;padding:10px;max-width:640px}.carte svg{display:block;width:100%;height:auto}
+.scores{background:#20170c;box-shadow:inset 2px 2px #000,inset -2px -2px #7d5a31;padding:8px 12px;margin-top:12px;max-width:640px}
+.scores button,.scores>div{display:grid;grid-template-columns:minmax(0,1fr) 76px 76px;gap:8px;width:100%;min-height:48px;align-items:center;color:var(--c);font-weight:900;font-size:18px;text-shadow:2px 2px #000}.scores small{display:block;font-size:13px;font-weight:400;color:#e9d9b8}.scores span:nth-child(n+2){text-align:right}.scores>div{min-height:26px;font-size:13px;font-weight:400;color:#e9d9b8}
+/* Tuiles */
+.tuiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.tuile{position:relative;background:var(--t,var(--unite));color:#fff;box-shadow:0 0 0 2px #0008;padding:5px 3px 7px;text-align:center;font-size:12.5px;line-height:1.2;font-weight:700;display:grid;justify-items:center;align-content:start;gap:5px;width:100%;hyphens:auto}
+.tuile .img{width:calc(100% - 10px);aspect-ratio:1;background:#0b0805;display:grid;place-items:center;overflow:hidden;position:relative}.tuile .img img{height:118%;max-width:none}.tuile .img svg{width:62%;height:62%}
+.tuile i{position:absolute;left:0;top:0;min-width:22px;background:#000;font:900 14px/22px Merriweather,serif}
+/* Barres de vie */
+.vie{height:14px;background:#a3221a;border:2px solid #120b04;box-shadow:0 1px #fff5}.vie i{display:block;height:100%;background:#3f9a2a;box-shadow:inset 0 3px #ffffff4d}.vie.gris{background:#6f6552}.vie.gris i{background:#a99a7a}
+.gros{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin-top:16px}.gros strong{font-size:52px;line-height:1;font-weight:900;grid-row:span 2}.gros .vie{height:22px}.gros span{font-size:15px}
+.obj{margin-top:14px;display:grid;gap:12px}.obj li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}.obj svg{width:28px;height:28px}.obj b{display:block;line-height:1.35}
+.ligne{display:grid;grid-template-columns:44px minmax(0,1fr) 60px;gap:12px;align-items:center;width:100%;min-height:60px;padding:6px 0}.ligne+.ligne,.plus+.ligne{border-top:1px solid #4d361766}.ligne .ico{width:44px;height:44px;background:var(--t,var(--bat));box-shadow:0 0 0 2px #0008;display:grid;place-items:center}.ligne .ico svg{width:28px;height:28px}.ligne b{display:block;line-height:1.3;margin-bottom:4px}.ligne em{font-style:normal;font-weight:900;text-align:right;line-height:1.2}.ligne em small{display:block;font-size:13px;font-weight:400}
+.plus{padding:4px 0 14px;font-size:15px}.plus p+p{margin-top:6px}.v{color:var(--win)}.d{color:var(--loss)}
+/* Arbre */
+.arbre{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 12px;position:relative;max-width:520px;margin-inline:auto}
+.arbre .racine{grid-column:1/-1;position:relative;width:calc((100% - 24px)/3);margin:auto}.arbre .noeud{position:relative}
+.racine::after,.noeud::before{content:'';position:absolute;background:#000;width:2px;height:14px;left:calc(50% - 1px)}.racine::after{top:100%}.noeud::before{bottom:100%}.noeud.bas2::before{height:28px}
+.noeud{display:grid}.noeud:not(.bas2)::after{content:'';position:absolute;top:-14px;height:2px;background:#000;left:0;right:-12px}.noeud:nth-child(2)::after{left:calc(50% - 1px)!important}.noeud:nth-child(4)::after{right:calc(50% - 1px)!important}
+.ferme .img{background:#0b0805;filter:grayscale(.7) brightness(.75)}.ferme{color:#e6dcc4}.planches{position:absolute;inset:0;width:100%!important;height:100%!important}
+.tuile small{font-size:12px;font-weight:400}.tuile[aria-expanded=true]{outline:3px solid #fff}
+.piece{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0}.piece+.piece{border-top:1px solid #4d361766}.piece strong{color:#fff;text-align:center;font-weight:900;line-height:36px;text-shadow:1px 1px #000;box-shadow:inset 2px 2px #ffffff4d,inset -2px -2px #0005,0 0 0 2px #0008}.piece small{display:block;font-size:13px}.piece span{line-height:1.35}
+.round{margin-top:12px}.round>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:baseline;font-size:15px}.round strong{font-size:21px;font-weight:900}.round strong:last-child{text-align:right}.corde{height:18px;border:2px solid #120b04;background:var(--c2)}.corde i{display:block;height:100%;background:var(--c1);border-right:3px solid #fff;transition:width .7s}
+input{font:900 19px Merriweather,serif;width:170px;min-height:44px;border:2px solid #1c1006;background:#f3e4c3;color:var(--encre);padding:0 12px;text-transform:uppercase;border-radius:0}.code{font-size:34px;font-weight:900;letter-spacing:4px;user-select:all}
+.choix{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px;max-width:460px}.choix .fanion{width:100%}
+footer{padding:18px 0;font-size:13px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:900}
+@media(min-width:760px){.tuiles{grid-template-columns:repeat(8,minmax(0,1fr))}.duo{max-width:620px;margin:auto}.fanion strong{font-size:60px}h2{font-size:25px}.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.deux .ligne:nth-child(2){border-top:0}}
+@media(max-width:380px){.res span{font-size:13px;padding:4px;gap:3px}.who{font-size:16px;gap:6px}.tuile{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap" id="haut"></div></header>
+<main id="app"><section><div class="wrap">Chargement des combats…</div></section></main>
+<nav class="bas" aria-label="Écrans"><div id="nav"></div></nav>
+<script type="module">
+const MIN = 20, FORM = 30, DAY = 86400;
+const LEAGUES = ['', 'Master I', 'Master II', 'Master III', 'Champion', 'Grand Champion', 'Royal Champion', 'Ultimate Champion'];
+// Traductions sûres seulement : une carte absente garde son nom anglais.
+const FR = {'Archer Queen':'Reine des archères','Archers':'Archères','Arrows':'Flèches','Baby Dragon':'Bébé dragon','Balloon':'Ballon','Bandit':'Voleuse','Barbarian Barrel':'Fût à barbare','Barbarians':'Barbares','Bats':'Chauves-souris','Battle Ram':'Bélier de combat','Bomb Tower':'Tour à bombes','Bomber':'Bombardier','Bowler':'Bouliste','Cannon':'Canon','Cannon Cart':'Charrette à canon','Clone':'Clonage','Dark Prince':'Prince ténébreux','Dart Goblin':'Gobelin à sarbacane','Earthquake':'Tremblement de terre','Electro Dragon':'Dragon électrique','Electro Giant':'Géant électrique','Electro Spirit':'Esprit électrique','Electro Wizard':'Sorcier électrique','Elite Barbarians':"Barbares d'élite",'Elixir Golem':"Golem d'élixir",'Executioner':'Bourreau','Fire Spirit':'Esprit de feu','Fireball':'Boule de feu','Firecracker':'Artificière','Fisherman':'Pêcheur','Flying Machine':'Machine volante','Freeze':'Gel','Furnace':'Fournaise','Giant':'Géant','Giant Skeleton':'Squelette géant','Giant Snowball':'Boule de neige','Goblin Barrel':'Fût à gobelins','Goblin Cage':'Cage gobeline','Goblin Gang':'Gang de gobelins','Goblin Hut':'Cabane de gobelins','Goblins':'Gobelins','Golden Knight':"Chevalier d'or",'Graveyard':'Cimetière','Guards':'Gardes','Hog Rider':'Chevaucheur de cochon','Hunter':'Chasseur','Ice Golem':'Golem de glace','Ice Spirit':'Esprit de glace','Ice Wizard':'Sorcier de glace','Inferno Dragon':"Dragon de l'enfer",'Inferno Tower':"Tour de l'enfer",'Knight':'Chevalier','Lava Hound':'Molosse de lave','Lightning':'Foudre','Lumberjack':'Bûcheron','Magic Archer':'Archer magique','Mega Knight':'Méga chevalier','Mega Minion':'Méga gargouille','Miner':'Mineur','Minion Horde':'Horde de gargouilles','Minions':'Gargouilles','Mirror':'Miroir','Monk':'Moine','Mortar':'Mortier','Mother Witch':'Mère sorcière','Musketeer':'Mousquetaire','Night Witch':'Sorcière de la nuit','Phoenix':'Phénix','Princess':'Princesse','Ram Rider':'Chevaucheuse de bélier','Rascals':'Fripons','Rocket':'Roquette','Royal Delivery':'Livraison royale','Royal Ghost':'Fantôme royal','Royal Giant':'Géant royal','Royal Hogs':'Cochons royaux','Royal Recruits':'Recrues royales','Skeleton Army':'Armée de squelettes','Skeleton Barrel':'Fût à squelettes','Skeleton King':'Roi squelette','Skeletons':'Squelettes','Spear Goblins':'Gobelins à lances','The Log':'Bûche','Three Musketeers':'Trois mousquetaires','Tombstone':'Pierre tombale','Tornado':'Tornade','Valkyrie':'Valkyrie','Witch':'Sorcière','Wizard':'Sorcier','X-Bow':'Arc-X','Zap':'Zap'};
+const TYPES = {
+ Beatdown:['Un gros tank devant, des soutiens derrière','Il encaisse au début pour préparer une énorme attaque lente.'],
+ 'Bridge spam':['Des troupes rapides posées au pont',"Il te punit dès que tu manques d'élixir."],
+ Bait:['Des menaces qui craignent toutes le même sort','Il te fait gâcher ton petit sort, puis lance la carte que ce sort devait arrêter.'],
+ Cycle:['Des cartes très peu chères',"Il rejoue sa carte d'attaque plus souvent que tu ne la contres."],
+ 'Contrôle':["Défendre d'abord, grignoter ensuite",'Il gagne en contre-attaque ou aux sorts.'],
+ 'Siège':['Un bâtiment qui tire sur ta tour de loin','Il le pose près du pont, puis le protège.'],
+ Autre:['Pas de plan reconnu dans ses cartes','Souvent un mélange de deux types, ou un deck autour du Méga chevalier.']};
+// Pistes écrites pour le deck Ballon, Bûcheron, Squelette géant.
+const TIPS = {
+ Beatdown:"Garde la Tesla et ton tireur à distance pour le tank. Attaque l'autre voie quand il vient de le poser : il n'a plus d'élixir.",
+ 'Bridge spam':"Ballon et Bûcheron coûtent 9 élixirs à eux deux. Ne les joue ensemble que si tu as déjà arrêté sa première vague.",
+ Bait:'Garde le Fût à barbare pour le Fût à gobelins, jamais pour autre chose.',
+ Cycle:"Garde la Tesla pour sa carte d'attaque, et compte ses cartes pour l'avoir à temps.",
+ 'Contrôle':"N'envoie pas le Ballon dans une défense déjà en place. Attends que son bâtiment soit joué.",
+ 'Siège':'Envoie le Squelette géant ou le Ballon sur la voie où il pose son bâtiment.'};
+const COLORS = [['#d9481f','#fff'],['#ff8d70','#000'],['#ffcfc2','#000'],['#e2d2f8','#000'],['#af7cee','#000'],['#7434c9','#fff']];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const pct = x => Math.round(x * 100) + '\u00a0%';
+const dec = x => x.toFixed(1).replace('.', ',');
+const pl = (n, one, many = one + 's') => `${n} ${n > 1 ? many : one}`;
+const wins = a => a.filter(b => b.w), losses = a => a.filter(b => !b.w);
+const rate = a => a.length ? wins(a).length / a.length : 0;
+const mean = (a, k) => a.length ? a.reduce((s, b) => s + (b[k] ?? 0), 0) / a.length : 0;
+const wilson = a => { const n = a.length, p = rate(a), z = 1.96, d = 1 + z*z/n, c = (p + z*z/2/n)/d, e = z*Math.sqrt(p*(1-p)/n + z*z/4/n/n)/d; return [Math.max(0, c-e), Math.min(1, c+e)]; };
+
+let data;
+try {
+  const res = await fetch('../data.json', {cache: 'no-cache'});
+  if (!res.ok) throw new Error(res.status);
+  data = await res.json();
+} catch {
+  $('app').innerHTML = '<h1>Combats introuvables</h1><p class="sub">Le fichier de données n\'a pas pu être chargé. Recharge la page dans quelques minutes.</p>';
+  throw new Error('data.json indisponible');
+}
+const name = key => FR[data.cards[key].n] || data.cards[key].n;
+const COLORS_LG = ['#666', '#b4bcc6', '#8cc0ee', '#5c7cff', '#a06bff', '#e05be0', '#eb4b4b', '#e8b923'];
+/* Barème du classement et lundi de départ du général : à changer ici. */
+const WIN = 12, LOSS = 8, LAUNCH = Date.UTC(2026, 11, 27, 23) / 1000, WEEK = 7 * DAY;
+const store = {get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* navigation privée */ } }};
+const found = data.players.findIndex(p => p.tag === store.get('moi'));
+const state = {me: Math.max(0, found), board: 'week', p: Math.max(0, found), deck: 'now', days: '90', mode: 'c', type: null};
+
+/* Deck du moment : le plus joué sur les 20 derniers combats. */
+const currentDeck = list => {
+  const count = {};
+  list.slice(-20).forEach(b => count[b.dk] = (count[b.dk] || 0) + 1);
+  return Object.keys(count).sort((a, b) => count[b] - count[a])[0];
+};
+const shared = (a, b) => { const ids = k => data.decks[k].map(c => c.split('.')[0]); return ids(a).filter(c => ids(b).includes(c)).length; };
+
+/* Fin de saison du mode classé : premier lundi du mois. */
+const seasonEnd = () => {
+  const now = new Date();
+  for (let m = 0; ; m++) {
+    const d = new Date(now.getFullYear(), now.getMonth() + m, 1);
+    d.setDate(1 + (8 - d.getDay()) % 7);
+    if (d > now) return Math.ceil((d - now) / 864e5);
+  }
+};
+
+/* Lundi minuit, heure de Paris, de la semaine qui contient t (en secondes). */
+const paris = t => Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: 'Europe/Paris', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23'}).formatToParts(t * 1000).map(x => [x.type, +x.value]));
+const monday = t => {
+  const n = paris(t), day = Date.UTC(n.year, n.month - 1, n.day), start = day - (new Date(day).getUTCDay() + 6) % 7 * 864e5;
+  const w = paris(start / 1000);
+  return (2 * start - Date.UTC(w.year, w.month - 1, w.day, w.hour, w.minute, w.second)) / 1000;
+};
+const points = list => list.reduce((s, b) => Math.max(0, s + (b.w ? WIN : -LOSS)), 0);
+const ranked = P => P.battles.filter(b => b.mo === 'c');
+/* Général : somme des semaines depuis le lancement, donc jamais négatif et jamais remis à zéro. */
+const total = P => {
+  const weeks = {};
+  ranked(P).filter(b => b.t >= LAUNCH).forEach(b => (weeks[monday(b.t)] ??= []).push(b));
+  return Object.values(weeks).reduce((s, w) => s + points(w), 0);
+};
+/* Défis : le serveur garde qui défie qui, la page calcule les scores avec les combats. */
+const api = await fetch('../api.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(x => x && x.url).catch(() => null);
+const MODES = {c: 'Mode classé', t: 'Trophées', d: 'Les deux'};
+const signed = n => (n > 0 ? '+' : n < 0 ? '-' : '') + Math.abs(n);
+const best = l => { let m = 0, n = 0; l.forEach(b => m = Math.max(m, n = b.w ? n + 1 : 0)); return m; };
+const ROUNDS = {
+  net: [m => ({c: 'Étapes nettes', t: 'Trophées gagnés', d: 'Victoires nettes'})[m], (l, m) => m === 't' ? l.reduce((s, b) => s + b.tc, 0) : 2 * wins(l).length - l.length, signed],
+  cr: [() => 'Écart de couronnes', l => l.reduce((s, b) => s + b.cr[0] - b.cr[1], 0), signed],
+  sr: [() => 'Meilleure série', best, String],
+  w: [() => 'Combats gagnés', l => wins(l).length, String],
+  wr: [() => 'Win rate', l => Math.round(rate(l) * 100), v => v + '\u00a0%'],
+  n: [() => 'Combats joués', l => l.length, String]};
+let duels = [], failure = '', fresh = '', draft = {opponent: null, days: 7, mode: 'c', rounds: ['net', 'cr', 'sr']};
+const meTag = () => data.players[state.me].tag;
+const myCode = () => store.get('code-' + meTag());
+const player = tag => data.players.find(p => p.tag === tag);
+const waiting = () => duels.filter(d => d.status === 'pending' && d.b === meTag());
+const call = async (path, body) => {
+  let res, out;
+  try {
+    res = await fetch(api + path, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({tag: meTag(), code: myCode(), ...body})} : {});
+    out = await res.json();
+  } catch { throw new Error('Le serveur ne répond pas. Réessaie dans un instant.'); }
+  if (!res.ok) throw Object.assign(new Error(out.error || 'Erreur du serveur.'), {status: res.status});
+  if (out.duels) duels = out.duels.filter(d => player(d.a) && player(d.b));
+  return out;
+};
+const score = d => {
+  const mine = d.a === meTag() || d.b !== meTag() ? [d.a, d.b] : [d.b, d.a];
+  const lists = mine.map(t => player(t).battles.filter(b => b.t >= d.start && b.t < d.end && (d.mode === 'd' || b.mo === d.mode)));
+  const rows = d.rounds.map(k => { const v = lists.map(l => ROUNDS[k][1](l, d.mode)); return {k, v, s: Math.sign(v[0] - v[1])}; });
+  return {names: mine.map(t => t === meTag() ? 'Toi' : esc(player(t).name)), rows, lists, a: rows.filter(x => x.s > 0).length, b: rows.filter(x => x.s < 0).length};
+};
+const gauge = ([a, b]) => { const lo = Math.min(a, b, 0), x = a - lo, y = b - lo; return x + y ? Math.max(12, Math.min(88, 50 + (x - y) / (x + y) * 90)) : 50; };
+const remaining = s => s >= DAY ? pl(Math.ceil(s / DAY), 'jour') : s >= 3600 ? pl(Math.ceil(s / 3600), 'heure') : pl(Math.max(1, Math.ceil(s / 60)), 'minute');
+
+/* ---------- Interface ---------- */
+const ICON = {
+  coupe:'<path d="M9 4h14v7c0 5-3 9-7 9s-7-4-7-9z" fill="#e7b93c"/><path d="M9 6H4c0 6 2 8 6 8M23 6h5c0 6-2 8-6 8" fill="none" stroke="#e7b93c" stroke-width="2.6"/><path d="M14 19h4v4h4v4H10v-4h4z" fill="#a87716"/><path d="M12 6v6c0 2 .6 4 2 5" fill="none" stroke="#fff3b8" stroke-width="2"/>',
+  epees:'<path d="M5 3l3 1 13 15-3 3L4 7z" fill="#dfe3e6"/><path d="M5 3l15 17" stroke="#7b858c" stroke-width="1.4"/><path d="M27 3l-3 1-13 15 3 3L28 7z" fill="#f4f6f7"/><path d="M27 3L12 20" stroke="#7b858c" stroke-width="1.4"/><path d="M15 23l8-7M17 23l-8-7" stroke="#d09a2c" stroke-width="3"/><path d="M20 21l6 6M12 21l-6 6" stroke="#7a4a1c" stroke-width="4"/>',
+  ecu:'<path d="M5 4h22v11c0 7-5 11-11 14C10 26 5 22 5 15z" fill="#e8dcc0"/><path d="M7.500 6.500H16v19.500C11 23 7.500 20 7.500 15z" fill="#a3221a"/><path d="M16 6.500h8.500V15c0 5-3.500 8-8.500 11z" fill="#1d5fa8"/><path d="M16 9v14M10 14h12" stroke="#f0c64a" stroke-width="2.600"/>',
+  ban:'<path d="M6 2v28" stroke="#8a5a26" stroke-width="3"/><path d="M8 4h19l-5 6 5 6H8z" fill="#c23a2a"/><path d="M8 4h19l-1.500 2H8z" fill="#ee8872"/><circle cx="14" cy="10" r="3" fill="#f0c64a"/>',
+  goutte:'<path d="M16 2c5 8 9 12 9 18a9 9 0 0 1-18 0C7 14 11 10 16 2z" fill="#b03fc0"/><path d="M12 16c-1 5 1 8 4 9" fill="none" stroke="#f3b8fa" stroke-width="2.600"/>',
+  sablier:'<path d="M7 3h18v4H7zM7 25h18v4H7z" fill="#a8691f"/><path d="M9 7h14c0 5-5 6-5 9s5 4 5 9H9c0-5 5-6 5-9s-5-4-5-9z" fill="#dbe9ee"/><path d="M11.500 10h9L16 15zM10.500 25c0-3 3-4 5.500-6 2.500 2 5.500 3 5.500 6z" fill="#e0ad3a"/>',
+  tour:'<path d="M8 12h16v17H8z" fill="#b8ae9d"/><path d="M6 4h5v3h3V4h4v3h3V4h5v9H6z" fill="#d6cebf"/><path d="M13 29v-6a3 3 0 0 1 6 0v6z" fill="#2b1a0a"/><path d="M8 17h5M17 19h7M8 22h4" stroke="#857b6a" stroke-width="1.500"/>',
+  carte:'<path d="M4 8l12-4 7 19-12 5z" fill="#7a4fc0"/><path d="M11 5h15v21H11z" fill="#efe2c2"/><path d="M13 7h11v11H13z" fill="#1d5fa8"/><path d="M14 22h9" stroke="#5a4220" stroke-width="2"/><path d="M18.500 9l3.500 7h-7z" fill="#f0c64a"/>',
+  feu:'<path d="M16 2c1 6 9 9 9 18a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 2 4 1-5-1-8 3-14z" fill="#e0641f"/><path d="M16 14c0 4 4 5 4 9a4 4 0 0 1-8 0c0-4 4-5 4-9z" fill="#ffd45c"/>',
+  courbe:'<path d="M4 4v24h24" fill="none" stroke="#d8c9a4" stroke-width="3"/><path d="M7 23l6-7 5 4 9-13" fill="none" stroke="#6fd04c" stroke-width="3.600"/>',
+  balance:'<path d="M16 4v23M9 28h14" stroke="#d8c9a4" stroke-width="3"/><path d="M5 9l11-2 11 2" fill="none" stroke="#e7b93c" stroke-width="2.600"/><path d="M1 18l4-9 4 9a4 4 0 0 1-8 0zM23 18l4-9 4 9a4 4 0 0 1-8 0z" fill="#e7b93c"/>',
+  tank:'<path d="M3 14h20l6 4v5H3z" fill="#8a5a26"/><path d="M5 14L15 5l10 9z" fill="#b57b3a"/><path d="M24 17h7v3h-7z" fill="#c9ced2"/><circle cx="9" cy="24" r="4.500" fill="#3b2610" stroke="#c99a5a" stroke-width="2"/><circle cx="21" cy="24" r="4.500" fill="#3b2610" stroke="#c99a5a" stroke-width="2"/>',
+  pont:'<path d="M2 14c8-7 20-7 28 0v5c-3-1-5-1-6 0v8h-5v-5a3 3 0 0 0-6 0v5H8v-8c-1-1-3-1-6 0z" fill="#b8ae9d"/><path d="M2 14c8-7 20-7 28 0" fill="none" stroke="#e8e0d0" stroke-width="2.400"/>',
+  appat:'<path d="M19 3v13a6 6 0 1 1-12 0" fill="none" stroke="#c9ced2" stroke-width="3.400"/><path d="M4 18l3-6 3.500 6z" fill="#c9ced2"/><circle cx="19" cy="4" r="3" fill="#e7b93c"/><path d="M22 14c4 0 7 2 8 5-4 2-8 1-9-2z" fill="#c23a2a"/>',
+  cycle:'<path d="M25 11A10 10 0 0 0 7 12M7 21a10 10 0 0 0 18-1" fill="none" stroke="#f0c64a" stroke-width="4"/><path d="M27 4v9h-9zM5 28v-9h9z" fill="#f0c64a"/>',
+  arc:'<path d="M8 3c14 5 14 21 0 26" fill="none" stroke="#b57b3a" stroke-width="3.600"/><path d="M8 3v26" stroke="#efe2c2" stroke-width="1.400"/><path d="M3 16h22" stroke="#d8c9a4" stroke-width="2.400"/><path d="M30 16l-7-4v8z" fill="#dfe3e6"/>',
+  brume:'<path d="M16 3a9 9 0 0 1 9 9c0 5-6 6-6 11h-6c0-7 6-7 6-11a3 3 0 0 0-6 0H7a9 9 0 0 1 9-9z" fill="#d8c9a4"/><path d="M13 25h6v5h-6z" fill="#d8c9a4"/>'};
+const svg = n => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICON[n]}</svg>`;
+const TYPE_ICON = {Beatdown: 'tank', 'Bridge spam': 'pont', Bait: 'appat', Cycle: 'cycle', 'Contrôle': 'ecu', 'Siège': 'arc', Autre: 'brume'};
+/* Écu de ligue : partitions héraldiques classiques, une par rang. */
+const PART = ['', '', '<path d="M0 0h16v40H0z"/>', '<path d="M0 0h32v14H0z"/>', '<path d="M0 0l32 34V0z"/>', '<path d="M0 26L16 12l16 14v10L16 22 0 36z"/>', '<path d="M0 0h16v18H0zM16 18h16v20H16z"/>', '<path d="M12 0h8v40h-8zM0 12h32v8H0z"/>'];
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+const BLASON = [['#6b6358', '#6b6358'], ['#7d848a', '#7d848a'], ['#5b7f98', '#8fb4cb'], ['#27519a', '#5b83c9'], ['#5a3295', '#8a62c6'], ['#8c2a78', '#c363ac'], ['#8c1f1a', '#c9584a'], ['#8f6410', '#e0b136']];
+let shields = 0;
+const shield = n => { const k = LEAGUES[n] ? n : 0, id = 'e' + ++shields; return `<svg viewBox="-2 -2 36 44" width="38" height="46" role="img" aria-label="${LEAGUES[k] || 'Sans ligue'}"><clipPath id="${id}"><path d="M0 0h32v20c0 10-8 16-16 20C8 36 0 30 0 20z"/></clipPath><g clip-path="url(#${id})"><path d="M0 0h32v40H0z" fill="${BLASON[k][0]}"/><g fill="${BLASON[k][1]}">${PART[k] || ''}</g></g><path d="M0 0h32v20c0 10-8 16-16 20C8 36 0 30 0 20z" fill="none" stroke="#1a0f05" stroke-width="4"/><path d="M0 0h32v20c0 10-8 16-16 20C8 36 0 30 0 20z" fill="none" stroke="#d6a53a" stroke-width="2"/><text x="16" y="24" text-anchor="middle" font-family="Merriweather,Georgia,serif" font-weight="900" font-size="15" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${ROMAN[k]}</text></svg>`; };
+/* Une couleur par joueur, claire sur fond sombre et foncée pour les aplats. */
+const CAMP = [['#1f56a8', '#7db4ff'], ['#a3221a', '#ff8069'], ['#2b7424', '#7fdc62'], ['#9a7208', '#ffd94a'], ['#0d7373', '#5fdede'], ['#6a2f91', '#d59bff'], ['#6b6358', '#d5cdbf'], ['#ad5410', '#ffad5c']];
+const camp = P => CAMP[data.players.indexOf(P) % CAMP.length];
+const view = () => location.hash === '#profil' ? 'profil' : location.hash === '#defi' && api ? 'defi' : 'classement';
+const render = () => { frame(); return ({classement: renderBoard, defi: renderDefi, profil: renderProfile})[known ? view() : 'choix']?.() ?? (known ? undefined : renderChoice()); };
+let known = found >= 0;
+const section = (html, id = '') => `<section${id ? ` id="${id}"` : ''}><div class="wrap">${html}</div></section>`;
+const life = (r, grey) => `<div class="vie${grey ? ' gris' : ''}" role="img" aria-label="${pct(r)}"><i style="width:${r * 100}%"></i></div>`;
+const btn = (attrs, t, on, cls = '') => `<button class="btn ${cls}" ${attrs} ${on === undefined ? '' : `aria-pressed="${on}"`}>${t}</button>`;
+const weekOf = P => ranked(P).filter(b => b.t >= monday(Date.now() / 1000));
+
+function frame() {
+  const P = data.players[state.me], now = currentDeck(P.battles), all = ranked(P).filter(b => b.dk === now);
+  $('haut').innerHTML = known ? `<button class="who" id="who" data-who="1" aria-label="Changer de joueur">${shield(P.league)}<span>${esc(P.name)}<small>${LEAGUES[P.league] || ''}</small></span></button>
+<div class="res"><span title="Points de la semaine">${svg('coupe')}${points(weekOf(P))}</span><span title="Victoires avec ton deck">${svg('epees')}${pct(rate(all))}</span><span title="Fin de saison">${svg('sablier')}${seasonEnd()} j</span></div>` : '<div class="who">Clash stats</div>';
+  const at = view(), n = api ? waiting().length : 0;
+  $('nav').innerHTML = [['classement', 'ban', 'Classement'], ['profil', 'ecu', 'Profil'], ...(api ? [['defi', 'epees', 'Défi']] : [])].map(([k, i, t]) => `<button id="go-${k}" data-go="${k}" ${known && at === k ? 'aria-current="page"' : ''}>${svg(i)}${t}${k === 'defi' && n ? `<em>${n}</em>` : ''}</button>`).join('');
+}
+
+function renderChoice() {
+  $('app').innerHTML = section(`<h2>Qui es-tu ?</h2><p>La page s'en souviendra sur cet appareil.</p><div class="choix">${data.players.map((p, j) => `<button class="fanion" id="me-${j}" data-k="me" data-v="${j}" style="--c:${camp(p)[0]}">${shield(p.league)}<b>${esc(p.name)}</b></button>`).join('')}</div>`);
+}
+
+/* Courbe de la semaine, comme la frise de fin de partie. */
+function timeline(start) {
+  const now = Date.now() / 1000, W = 360, H = 170, L = 34, B = 24, end = start + WEEK;
+  const series = data.players.map(P => { let s = 0; const p = [[start, 0]]; weekOf(P).forEach(b => { p.push([b.t, s]); s = Math.max(0, s + (b.w ? WIN : -LOSS)); p.push([b.t, s]); }); p.push([now, s]); return {P, p, s}; });
+  const top = Math.max(48, ...series.flatMap(x => x.p.map(q => q[1]))) * 1.12;
+  const X = t => L + (t - start) / (end - start) * (W - L - 8), Y = v => H - B - v / top * (H - B - 10);
+  const step = top > 240 ? 96 : top > 110 ? 48 : 24, marks = [];
+  for (let v = 0; v < top; v += step) marks.push(`<path d="M${L} ${Y(v)}H${W - 8}" stroke="#e9d9b8" stroke-opacity=".18"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`);
+  return `<div class="carte"><svg viewBox="0 0 ${W} ${H}" font-family="Merriweather,Georgia,serif" font-size="11" fill="#e9d9b8" role="img" aria-label="Points de la semaine : ${series.map(x => `${esc(x.P.name)} ${x.s}`).join(', ')}">${marks.join('')}${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => `<text x="${X(start + (i + .5) * DAY)}" y="${H - 7}" text-anchor="middle">${d}</text>${i ? `<path d="M${X(start + i * DAY)} 8V${H - B}" stroke="#e9d9b8" stroke-opacity=".12"/>` : ''}`).join('')}${series.sort((a, b) => a.s - b.s).map(x => `<path d="M${x.p.map(q => `${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}`).join('L')}" fill="none" stroke="#000" stroke-width="5"/><path d="M${x.p.map(q => `${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}`).join('L')}" fill="none" stroke="${camp(x.P)[1]}" stroke-width="2.6"/><rect x="${X(now) - 4}" y="${Y(x.s) - 4}" width="8" height="8" fill="${camp(x.P)[1]}" stroke="#000" stroke-width="1.5"/>`).join('')}</svg></div>`;
+}
+
+function renderBoard() {
+  const now = Date.now() / 1000, start = monday(now), me = data.players[state.me];
+  const table = data.players.map(P => { const list = weekOf(P); return {P, list, pts: points(list), all: total(P)}; }).sort((a, b) => b.pts - a.pts || rate(b.list) - rate(a.list));
+  const i = table.findIndex(x => x.P === me), my = table[i], up = table[i - 1], foe = up || table[i + 1];
+  const left = Math.max(1, Math.ceil((monday(start + WEEK + DAY) - now) / DAY));
+  let cry = '';
+  if (foe) {
+    const gap = Math.abs(my.pts - foe.pts), n = Math.floor(gap / WIN) + 1, f = esc(foe.P.name);
+    cry = !my.list.length && !foe.list.length ? ['La semaine est ouverte', 'La première victoire prend la tête.']
+      : !gap ? ['Égalité parfaite', 'La prochaine victoire prend la tête.']
+      : up ? [`${f} mène de ${pl(gap, 'point')}`, `${pl(n, 'victoire')} ${n > 1 ? 'de suite ' : ''}et tu passes devant.`]
+      : [`Tu mènes de ${pl(gap, 'point')}`, `${f} doit gagner ${pl(n, 'combat')} ${n > 1 ? 'de suite ' : ''}pour te reprendre la tête.`];
+  }
+  const flag = x => `<button class="fanion" id="f-${x.P.tag}" data-open="${data.players.indexOf(x.P)}" style="--c:${camp(x.P)[0]}">${shield(x.P.league)}<b>${esc(x.P.name)}</b><strong>${x.pts}</strong><small>${x.list.length ? `${wins(x.list).length} V, ${losses(x.list).length} D` : 'Aucun combat'}</small></button>`;
+  $('app').innerHTML = (foe ? section(`<div class="duo">${flag(my)}<div class="vs">contre<small>${pl(left, 'jour')}</small></div>${flag(foe)}</div><p class="cri" role="status" style="font-size:21px;margin-top:12px">${cry[0]}<small>${cry[1]}</small></p>`) : section('<h2>Il manque un rival</h2><p>Ajoute un ami pour lancer la course.</p>'))
+    + section(`<h2>La semaine en cours</h2>${timeline(start)}`)
+    + section(`<h2>Scores</h2><div class="scores"><div><span></span><span>Semaine</span><span>Général</span></div>${table.map(x => `<button id="row-${x.P.tag}" data-row="${x.P.tag}" data-open="${data.players.indexOf(x.P)}" style="--c:${camp(x.P)[1]}"><span>${esc(x.P.name)}<small>${x.list.length ? `${pct(rate(x.list))} de victoires` : 'N\'a pas encore joué'}</small></span><span>${x.pts}</span><span>${x.all}</span></button>`).join('')}</div><p>Victoire en classé : +${WIN}. Défaite : -${LOSS}, jamais sous zéro. La semaine repart de zéro lundi à minuit, le général continue.</p>`);
+  return table.map(x => x.P.tag);
+}
+
+function renderProfile() {
+  const P = data.players[state.p], mine = state.p === state.me, now = currentDeck(P.battles);
+  if (!now) return void ($('app').innerHTML = section('<h2>Aucun combat enregistré</h2>'));
+  const inMode = P.battles.filter(b => state.mode === 'd' || b.mo === state.mode), deck = data.decks[now];
+  const B = inMode.filter(b => (state.deck === 'all' || b.dk === now) && data.at - b.t < state.days * DAY);
+  const f = (k, v, t) => btn(`id="${k}-${v}" data-k="${k}" data-v="${v}"`, t, String(state[k]) === String(v));
+  const cost = deck.reduce((s, c) => s + (data.cards[c].c || 0), 0) / 8;
+  const filters = `<div class="set">${btn(`id="filtrer" data-toggle="1" aria-expanded="${!!state.open}"`, 'Filtrer')}${mine ? '' : btn(`id="retour" data-open="${state.me}"`, 'Voir mon profil')}</div>${state.open ? `<fieldset><legend>Deck</legend><div class="set">${f('deck', 'now', 'Deck actuel')}${f('deck', 'all', 'Tous')}</div></fieldset><fieldset><legend>Période</legend><div class="set">${f('days', 30, '30 jours')}${f('days', 90, '90 jours')}</div></fieldset><fieldset><legend>Mode</legend><div class="set">${f('mode', 'c', 'Classé')}${f('mode', 't', 'Trophées')}${f('mode', 'd', 'Les deux')}</div></fieldset>` : ''}`;
+  const tiles = `<div class="tuiles">${deck.map(c => `<div class="tuile"><div class="img"><img src="${esc(data.cards[c].i)}" alt="" onerror="this.remove()"></div><i aria-label="${data.cards[c].c} élixirs">${data.cards[c].c ?? '?'}</i>${esc(name(c))}</div>`).join('')}</div>`;
+  const W = wins(B), L = losses(B), avg = rate(B), [lo, hi] = wilson(B);
+  let html = section(`<h2>${mine ? 'Ton deck' : `Le deck de ${esc(P.name)}`}</h2>${tiles}${B.length ? `<div class="gros"><strong>${pct(avg)}</strong>${life(avg)}<span>${pl(W.length, 'victoire')} sur ${B.length}. Fourchette réelle : ${pct(lo)} à ${pct(hi)}.</span></div>` : '<p>Aucun combat avec ces filtres.</p>'}<p>${dec(cost)} d'élixir en moyenne.</p>${filters}`);
+  if (!B.length) return void ($('app').innerHTML = html);
+
+  /* Objectif : une seule priorité, puis deux constats. */
+  const measured = B.filter(b => b.k !== null), crushed = L.filter(b => b.k === 2), tL = L.filter(b => !b.k), tW = W.filter(b => !b.k), one = L.filter(b => b.cr[1] - b.cr[0] === 1);
+  const byType = t => B.filter(b => b.a === t), types = Object.keys(TYPES).filter(t => byType(t).length);
+  const own = state.deck === 'now' && ['Balloon', 'Lumberjack', 'Giant Skeleton'].every(n => deck.some(c => data.cards[c].n === n)), tip = t => own && TIPS[t] || '';
+  const cases = [...types.filter(t => t !== 'Autre').map(t => [`contre les decks ${t}`, byType(t), tip(t)]), ['après deux défaites de suite', B.filter(b => b.ls > 1), 'Coupe la session : rien à apprendre, juste à s\'arrêter.'], ['après 23 h', B.filter(b => b.h > 22 || b.h < 5), 'Garde le classé pour plus tôt.']];
+  const work = cases.map(c => [...c, (avg - rate(c[1])) * c[1].length]).filter(c => c[1].length >= MIN && c[3] >= 1).sort((a, b) => b[3] - a[3])[0];
+  const goals = [];
+  if (work) goals.push(['epees', `${pl(Math.round(work[3]), 'victoire')} à récupérer ${work[0]}`, `${wilson(work[1])[1] < avg ? '' : 'À confirmer. '}${work[2]}`]);
+  if (L.length >= 5 && crushed.length / L.length >= .5) goals.push(['tour', `Tenir en défense : ${crushed.length} défaites sur ${L.length} sont écrasantes`, 'Regarde les replays et cherche quelle attaque passe à chaque fois.']);
+  else if (L.length >= 5 && one.length / L.length >= .6) goals.push(['balance', `Finir les matchs : ${one.length} défaites sur ${L.length} à une couronne d'écart`, 'Elles se jouent à peu. Garde un sort ou une attaque pour la dernière minute.']);
+  if (B.length >= 10 && W.length && L.length && mean(L, 'el') - mean(W, 'el') >= 1) goals.push(['goutte', `Dépenser l'élixir : ${dec(mean(L, 'el'))} gaspillé par défaite, ${dec(mean(W, 'el'))} par victoire`, 'C\'est un signe plus qu\'une cause : on gaspille aussi quand on est débordé.']);
+  if (goals.length) html += section(`<h2>Objectifs</h2>${B.length < 30 ? `<p>Sur ${pl(B.length, 'combat')} : une piste, pas encore une certitude.</p>` : ''}<ul class="obj">${goals.slice(0, 2).map(g => `<li>${svg(g[0])}<div><b>${g[1]}</b>${g[2]}</div></li>`).join('')}</ul>`);
+
+  /* Adversaires */
+  const order = types.sort((a, b) => (a === 'Autre') - (b === 'Autre') || byType(b).length - byType(a).length);
+  html += section(`<h2>Adversaires croisés</h2><p>Barre verte : tes victoires. Grise : moins de ${MIN} combats, trop tôt pour juger.</p><div style="margin-top:8px">${order.map((t, i) => { const S = byType(t), seen = {}; S.forEach(b => b.op.forEach(c => { const n = name(c); seen[n] = (seen[n] || 0) + 1; }));
+    return `<button class="ligne" id="t${i}" data-type="${t}" aria-expanded="${state.type === t}"><span class="ico">${svg(TYPE_ICON[t])}</span><span><b>${t === 'Autre' ? 'Type non reconnu' : t}</b>${life(rate(S), S.length < MIN)}</span><em>${pct(rate(S))}<small>${wins(S).length} sur ${S.length}</small></em></button>${state.type === t ? `<div class="plus"><p><b>${TYPES[t][0]}.</b> ${TYPES[t][1]}</p>${tip(t) ? `<p><b>Piste :</b> ${tip(t)}</p>` : ''}<p>Cartes les plus croisées : ${Object.entries(seen).sort((a, b) => b[1] - a[1]).slice(0, 5).map(c => `${esc(c[0])} (${c[1]})`).join(', ')}.</p></div>` : ''}`; }).join('')}</div>`);
+
+  /* Arbre des analyses */
+  const seen = {}; B.forEach(b => new Set(b.op.map(name)).forEach(n => (seen[n] ??= []).push(b)));
+  const known2 = Object.entries(seen).filter(c => c[1].length >= MIN).sort((a, b) => rate(a[1]) - rate(b[1])), most = Math.max(...Object.values(seen).map(x => x.length));
+  const row = (t, a) => `<div class="ligne" style="grid-template-columns:minmax(0,1fr) 60px"><span><b>${t}</b>${life(a.length ? rate(a) : 0, a.length < MIN)}</span><em>${a.length ? pct(rate(a)) : '-'}<small>${pl(a.length, 'combat')}</small></em></div>`;
+  const pool = {}; inMode.forEach(b => (pool[b.dk] ??= []).push(b));
+  const old = Object.keys(pool).filter(k => k !== now && shared(k, now) >= 5).sort((a, b) => pool[b].length - pool[a].length)[0], oldN = old ? pool[old].length : 0, newN = pool[now]?.length || 0;
+  const swap = () => { const o = data.decks[old].map(name), n = deck.map(name), a = pool[old], b = pool[now], d = rate(b) - rate(a), e = 1.96 * Math.sqrt(rate(a)*(1-rate(a))/a.length + rate(b)*(1-rate(b))/b.length); return `<p>Sorti : ${esc(o.filter(c => !n.includes(c)).join(', ') || 'rien')}. Entré : ${esc(n.filter(c => !o.includes(c)).join(', ') || 'rien')}.</p>${row('Avant', a)}${row('Maintenant', b)}<p><b>${Math.abs(d) < e ? 'L\'écart peut encore venir du hasard.' : d > 0 ? 'Oui, le changement est bon.' : 'Non, l\'ancien gagnait plus.'}</b></p>`; };
+  const form = () => { const y = B.slice(FORM - 1).map((_, i) => rate(B.slice(i, i + FORM))), mn = Math.min(...y, avg) - .03, mx = Math.max(...y, avg) + .03, Y = v => 130 - (v - mn) / (mx - mn) * 120; return `<div class="carte"><svg viewBox="0 0 360 140" role="img" aria-label="De ${pct(y[0])} à ${pct(y.at(-1))}"><path d="M0 ${Y(avg)}H360" stroke="#e9d9b8" stroke-dasharray="4 5" stroke-opacity=".6"/><path d="M${y.map((v, i) => `${(4 + i / Math.max(1, y.length - 1) * 350).toFixed(1)} ${Y(v).toFixed(1)}`).join('L')}" fill="none" stroke="${camp(P)[1]}" stroke-width="3"/></svg></div><p>Victoires sur ${FORM} combats glissants. Maintenant : <b>${pct(y.at(-1))}</b>.</p>`; };
+  const tilt = B.filter(b => b.ls > 0), under = B.filter(b => b.tw < 0), same = B.filter(b => b.tw !== null && b.tw >= 0);
+  const N = {
+    marge: ['balance', 'Marge de victoire', measured.length, 10, () => `<p>Écart de vie des tours à la fin. Moins de 15 points : serré. Plus de 40 : écrasant.</p><p><b>Victoires :</b> ${tW.length} serrées, ${W.filter(b => b.k === 1).length} nettes, ${W.filter(b => b.k === 2).length} écrasantes.</p><p><b>Défaites :</b> ${tL.length} serrées, ${L.filter(b => b.k === 1).length} nettes, ${crushed.length} écrasantes.</p><p>Tu gagnes ${tW.length} combats serrés sur ${tW.length + tL.length}.</p>`],
+    cartes: ['carte', 'Cartes adverses', known2.length ? MIN : most, MIN, () => known2.slice(0, 6).map(c => row(esc(c[0]), c[1])).join('')],
+    forme: ['courbe', 'Ta forme', B.length, FORM + 1, form],
+    mental: ['feu', 'Le mental', tilt.length, MIN, () => row('Départ ou victoire', B.filter(b => !b.ls)) + row('Après 1 défaite', B.filter(b => b.ls === 1)) + row('Après 2 et plus', B.filter(b => b.ls > 1)) + row('Après 23 h', B.filter(b => b.h > 22 || b.h < 5))],
+    tour: ['tour', 'Niveau de tour', Math.max(under.length, same.length), MIN, () => row('Tour moins haute', under) + row('Égale ou plus', same)],
+    deck: ['ecu', 'Changer de deck', Math.min(oldN, newN), 15, swap]};
+  const node = (k, second) => { const [ic, t, n, goal] = N[k], ok = n >= goal; return `<div class="noeud ${second ? 'bas2' : ''}"><button class="tuile ${ok ? '' : 'ferme'}" style="--t:${ok ? 'var(--tech)' : '#3c4a35'}" id="n-${k}" data-node="${k}" aria-expanded="${state.node === k}"><span class="img">${svg(ic)}${ok ? '' : '<svg class="planches" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#1c1006" stroke-width="1.200"><path d="M4 9l5-5 27 27-5 5z" fill="#8a5426"/><path d="M36 9l-5-5L4 31l5 5z" fill="#a4682f"/></g><path d="M9 7l24 24M31 7L8 30" stroke="#c98f50" stroke-width="1"/><circle cx="20" cy="20" r="1.800" fill="#1c1006"/></svg>'}</span>${t}<small>${ok ? 'Ouvrir' : `${n} / ${goal}`}</small></button></div>`; };
+  const cur = N[state.node], panel = cur ? `<div class="plus" style="margin-top:16px"><h3>${cur[1]}</h3>${cur[2] >= cur[3] ? cur[4]() : `<p>Encore ${pl(cur[3] - cur[2], 'combat')} ${state.node === 'deck' ? 'avec chaque version ' : state.node === 'cartes' ? 'contre une même carte ' : state.node === 'mental' ? 'joués après une défaite ' : ''}pour débloquer cette analyse sans te raconter n'importe quoi.</p>`}</div>` : '';
+  html += section(`<h2>Arbre des analyses</h2><p>Les planches tombent à force de jouer.</p><div class="arbre"><div class="racine"><div class="tuile" style="--t:var(--bat)"><span class="img">${svg('epees')}</span>Combats<small>${B.length}</small></div></div>${['marge', 'cartes', 'forme'].map(k => node(k)).join('')}${['mental', 'tour', 'deck'].map(k => node(k, 1)).join('')}</div>${panel}`);
+
+  const when = new Intl.DateTimeFormat('fr-FR', {timeZone: 'Europe/Paris', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+  html += section(`<h2>Derniers combats</h2><div style="margin-top:8px">${B.slice(-6).reverse().map(b => `<div class="piece"><strong style="background:${b.w ? 'var(--win)' : 'var(--loss)'}" aria-label="${b.w ? 'Victoire' : 'Défaite'} ${b.cr.join(' à ')}">${b.cr.join('-')}</strong><span>${b.a === 'Autre' ? 'Type non reconnu' : b.a}<small>${when.format(b.t * 1000)}</small></span><span>${b.k === null ? '' : ['Serré', 'Net', 'Écrasant'][b.k]}</span></div>`).join('')}</div>`);
+  html += `<footer class="wrap">Mis à jour : ${when.format(data.at * 1000)}. Projet de fan, non affilié à Supercell. Textures, blasons et icônes d'interface dessinés pour cette page.</footer>`;
+  $('app').innerHTML = html;
+}
+
+function duelBox(d) {
+  const now = Date.now() / 1000, over = now >= d.end, S = score(d), lead = Math.sign(S.a - S.b);
+  const tags = d.a === meTag() || d.b !== meTag() ? [d.a, d.b] : [d.b, d.a], [p, q] = tags.map(player), you = tags[0] === meTag();
+  const flag = (P, n) => `<div class="fanion" style="--c:${camp(P)[0]}">${shield(P.league)}<b>${P === data.players[state.me] ? 'Toi' : esc(P.name)}</b><strong>${n}</strong><small>${pl(n, 'round')}</small></div>`;
+  const who = lead > 0 ? (you ? 'Tu' : esc(p.name)) : esc(q.name);
+  const say = over ? (lead ? (who === 'Tu' ? 'Victoire ! Tu remportes le défi' : `${who} remporte le défi`) : 'Égalité. Revanche ?') : !S.lists.some(l => l.length) ? 'Le premier combat donne l\'avantage' : !lead ? 'Égalité parfaite' : who === 'Tu' ? 'Tu mènes' : `${who} mène`;
+  return section(`<div class="duo">${flag(p, S.a)}<div class="vs">contre<small>${over ? 'Terminé' : remaining(d.end - now)}</small></div>${flag(q, S.b)}</div><p class="cri" role="status" style="font-size:21px;margin-top:12px">${say}<small>${MODES[d.mode]}${over && data.at < d.end ? '. Score provisoire, la dernière collecte arrive' : ''}</small></p>
+<div style="--c1:${camp(p)[0]};--c2:${camp(q)[0]}">${S.rows.map(({k, v}) => `<div class="round"><div><strong style="color:${camp(p)[0]}">${ROUNDS[k][2](v[0])}</strong><span>${ROUNDS[k][0](d.mode)}</span><strong style="color:${camp(q)[0]}">${ROUNDS[k][2](v[1])}</strong></div><div class="corde"><i style="width:${gauge(v)}%"></i></div></div>`).join('')}</div>${over && you ? `<div class="set">${btn(`id="again-${d.id}" data-again="${d.id}"`, 'Prendre une revanche', undefined, 'go')}</div>` : ''}`);
+}
+
+function renderDefi() {
+  const me = data.players[state.me], tag = me.tag, code = myCode(), others = data.players.filter(p => p.tag !== tag), now = Date.now() / 1000;
+  if (!others.some(p => p.tag === draft.opponent)) draft.opponent = others[0]?.tag;
+  const label = d => `${d.days === 7 ? 'Une semaine' : 'Trois jours'}, ${MODES[d.mode].toLowerCase()}, ${d.rounds.map(k => ROUNDS[k][0](d.mode).toLowerCase()).join(', ')}`;
+  const act = (d, a, t, main) => btn(`id="${a}-${d.id}" data-act="${a}" data-id="${d.id}"`, t, undefined, main ? 'go' : '');
+  const busy = t => duels.some(d => (d.status === 'pending' || d.end > now) && [d.a, d.b].includes(tag) && [d.a, d.b].includes(t));
+  const pick = (k, v, t) => btn(`id="d-${k}-${v}" data-d="${k}" data-v="${v}"`, t, k === 'rounds' ? draft.rounds.includes(v) : draft[k] === v);
+  const ok = [3, 5].includes(draft.rounds.length), field = (t, h) => `<fieldset><legend>${t}</legend><div class="set">${h}</div></fieldset>`;
+  let html = failure ? section(`<p class="d" role="alert" style="font-weight:700;margin:0">${esc(failure)}</p>`) : '';
+  if (fresh) html += section(`<h2>Ton code</h2><p class="code">${esc(fresh)}</p><p>Garde-le : il te le faudra sur un autre téléphone ou un ordinateur.</p><div class="set">${btn('id="kept" data-kept="1"', 'C\'est noté', undefined, 'go')}</div>`);
+  else if (!code) html += section(`<h2>Prouve que tu es ${esc(me.name)}</h2><p>Un code évite qu'un autre déclare la guerre à ta place. La première fois, on t'en donne un.</p><div class="set">${btn('id="claim" data-claim="1"', 'Recevoir mon code', undefined, 'go')}</div><form class="set" id="login"><input id="code" aria-label="Ton code" placeholder="Ton code" maxlength="8" autocomplete="off" autocapitalize="characters"><button class="btn">J'ai déjà un code</button></form>`);
+  if (code) html += waiting().map(d => section(`<h2>${esc(player(d.a).name)} te défie</h2><p>${label(d)}. Les compteurs partent de zéro quand tu acceptes.</p><div class="set">${act(d, 'accept', 'Accepter', 1)}${act(d, 'refuse', 'Refuser')}</div>`)).join('');
+  html += duels.filter(d => d.status === 'on' && d.end > now).map(duelBox).join('') + duels.filter(d => d.status === 'pending' && d.a === tag).map(d => section(`<h2>En attente de ${esc(player(d.b).name)}</h2><p>${label(d)}. Préviens-le : l'app n'envoie pas encore de message.</p>${code ? `<div class="set">${act(d, 'cancel', 'Annuler')}</div>` : ''}`)).join('');
+  if (code && !fresh && others.length && !(busy(draft.opponent) && others.length === 1)) html += section(`<h2>Lancer un défi</h2><p>Chaque indicateur est un round. Celui qui en gagne le plus l'emporte.</p>${field('Adversaire', others.map(p => pick('opponent', p.tag, esc(p.name))).join(''))}${field('Durée', pick('days', 3, 'Trois jours') + pick('days', 7, 'Une semaine'))}${field('Combats comptés', Object.keys(MODES).map(m => pick('mode', m, MODES[m])).join(''))}${field('Rounds, 3 ou 5', Object.keys(ROUNDS).map(k => pick('rounds', k, ROUNDS[k][0](draft.mode))).join(''))}<div class="set">${btn(`id="send" data-send="1" ${ok && !busy(draft.opponent) ? '' : 'disabled'}`, `Défier ${esc(player(draft.opponent).name)}`, undefined, 'go')}</div>${ok ? '' : `<p>${draft.rounds.length} choisis, il en faut 3 ou 5.</p>`}`, 'new');
+  html += duels.filter(d => d.status === 'on' && d.end <= now).slice(0, 5).map(duelBox).join('');
+  $('app').innerHTML = html || section('<h2>Aucun défi</h2>');
+}
+const attempt = async (path, body) => {
+  failure = '';
+  try { return await call(path, body); }
+  catch (e) {
+    failure = e.message;
+    if (e.status === 403 && path !== '/login') store.set('code-' + meTag(), '');
+  } finally { show(); }
+};
+const refresh = () => call('/duels').then(show).catch(e => { if (view() === 'defi') { failure = e.message; show(); } });
+async function defiClick(b) {
+  const D = b.dataset;
+  if (D.kept) { fresh = ''; return show(); }
+  if (D.claim) {
+    const out = await attempt('/claim', {});
+    if (out) { store.set('code-' + meTag(), out.code); fresh = out.code; show(); }
+  } else if (D.send) { b.disabled = true; await attempt('/duels', draft); }
+  else if (D.act) { b.disabled = true; await attempt(`/duels/${D.id}/${D.act}`, {}); }
+  else if (D.again) {
+    const d = duels.find(x => x.id === +D.again);
+    b.disabled = true;
+    await attempt('/duels', {opponent: d.a === meTag() ? d.b : d.a, days: d.days, mode: d.mode, rounds: d.rounds});
+  } else if (D.d) {
+    if (D.d === 'rounds') draft.rounds = Object.keys(ROUNDS).filter(k => k === D.v ? !draft.rounds.includes(k) : draft.rounds.includes(k));
+    else draft[D.d] = D.d === 'days' ? +D.v : D.v;
+    show(); $(b.id)?.focus({preventScroll: true});
+  }
+}
+$('app').addEventListener('submit', async e => {
+  e.preventDefault();
+  const code = $('code').value.trim().toUpperCase();
+  if (await attempt('/login', {code})) { store.set('code-' + meTag(), code); show(); }
+});
+
+/* Les lignes glissent de leur ancienne place à la nouvelle. */
+const slide = (old, height) => {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  [...document.querySelectorAll('[data-row]')].forEach((row, j) => {
+    const from = old.indexOf(row.dataset.row);
+    if (from >= 0 && from !== j) row.animate([{transform: `translateY(${(from - j) * height}px)`}, {transform: 'none'}], {duration: 700, easing: 'cubic-bezier(.2,.9,.3,1)'});
+  });
+};
+const show = () => {
+  const old = [...document.querySelectorAll('[data-row]')].map(x => x.dataset.row), order = render();
+  if (!order) return;
+  // Première ouverture : on rejoue les dépassements depuis la dernière visite.
+  const key = 'ordre-' + state.board, seen = old.length ? old : JSON.parse(store.get(key) || '[]');
+  slide(seen, (document.querySelector('[data-row]')?.offsetHeight || 0));
+  store.set(key, JSON.stringify(order));
+};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || (b.type === 'submit' && b.form)) return;
+  const D = b.dataset, go = v => { if (location.hash === '#' + v) { show(); scrollTo(0, 0); } else location.hash = v; };
+  if (D.who) { known = false; show(); return scrollTo(0, 0); }
+  if (D.go) { if (!known) return; if (D.go === 'profil') state.p = state.me; return go(D.go); }
+  if (D.open) { state.p = +D.open; state.type = state.node = null; return go('profil'); }
+  if (['kept', 'claim', 'send', 'act', 'again', 'd'].some(k => k in D)) return void defiClick(b);
+  if (D.type) state.type = state.type === D.type ? null : D.type;
+  else if (D.node) state.node = state.node === D.node ? null : D.node;
+  else if (D.toggle) state.open = !state.open;
+  else if (D.k) { state[D.k] = D.k === 'me' ? +D.v : D.v; state.type = null; if (D.k === 'me') { store.set('moi', data.players[state.me].tag); state.p = state.me; known = true; failure = fresh = ''; } }
+  else return;
+  const {id} = b;
+  show();
+  $(id)?.focus({preventScroll: true});
+});
+addEventListener('hashchange', () => { show(); scrollTo(0, 0); if (view() === 'defi') refresh(); });
+if (data.players.length) { show(); if (api) refresh(); }
+</script>
+</body>
+</html>
