@@ -42,7 +42,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:900;padding:0}fie
 /* Tuiles */
 .tuiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
 .tuile{position:relative;background:var(--t,var(--unite));color:#fff;box-shadow:0 0 0 2px #0008;padding:5px 3px 7px;text-align:center;font-size:12.5px;line-height:1.2;font-weight:700;display:grid;justify-items:center;align-content:start;gap:5px;width:100%;hyphens:auto}
-.tuile .img{width:calc(100% - 10px);aspect-ratio:1;background:#0b0805;display:grid;place-items:center;overflow:hidden;position:relative}.tuile .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.tuile .img svg{width:62%;height:62%}
+.tuile .img{width:calc(100% - 10px);aspect-ratio:1;background:#0b0805;display:grid;place-items:center;overflow:hidden;position:relative}.tuile .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.tuile img[src*="/cards/"]{transform:scale(1.2)}.tuile .img svg{width:62%;height:62%}
 .tuile i{position:absolute;left:0;top:0;min-width:22px;background:#000;font:900 14px/22px Merriweather,serif}
 /* Barres de vie */
 .vie{height:14px;background:#a3221a;border:2px solid #120b04;box-shadow:0 1px #fff5}.vie i{display:block;height:100%;background:#3f9a2a;box-shadow:inset 0 3px #ffffff4d}.vie.gris{background:#6f6552}.vie.gris i{background:#a99a7a}
@@ -279,7 +279,7 @@ function renderProfile() {
   const f = (k, v, t) => btn(`id="${k}-${v}" data-k="${k}" data-v="${v}"`, t, String(state[k]) === String(v));
   const cost = deck.reduce((s, c) => s + (data.cards[c].c || 0), 0) / 8;
   const filters = `<div class="set">${btn(`id="filtrer" data-toggle="1" aria-expanded="${!!state.open}"`, 'Filtrer')}${mine ? '' : btn(`id="retour" data-open="${state.me}"`, 'Voir mon profil')}</div>${state.open ? `<fieldset><legend>Deck</legend><div class="set">${f('deck', 'now', 'Deck actuel')}${f('deck', 'all', 'Tous')}</div></fieldset><fieldset><legend>Période</legend><div class="set">${f('days', 30, '30 jours')}${f('days', 90, '90 jours')}</div></fieldset><fieldset><legend>Mode</legend><div class="set">${f('mode', 'c', 'Classé')}${f('mode', 't', 'Trophées')}${f('mode', 'd', 'Les deux')}</div></fieldset>` : ''}`;
-  const tiles = `<div class="tuiles">${deck.map(c => `<div class="tuile"><div class="img"><img src="${esc(data.cards[c].i)}" alt="" onerror="this.remove()"></div><i aria-label="${data.cards[c].c} élixirs">${data.cards[c].c ?? '?'}</i>${esc(name(c))}</div>`).join('')}</div>`;
+  const tiles = `<div class="tuiles">${deck.map(c => `<div class="tuile"><div class="img"><img src="${esc(data.cards[c].i)}" alt="" onerror="const n=this.src.replace(/card(evolutions|heroes)/,'cards');n===this.src?this.remove():this.src=n"></div><i aria-label="${data.cards[c].c} élixirs">${data.cards[c].c ?? '?'}</i>${esc(name(c))}</div>`).join('')}</div>`;
   const W = wins(B), L = losses(B), avg = rate(B), [lo, hi] = wilson(B);
   let html = section(`<h2>${mine ? 'Ton deck' : `Le deck de ${esc(P.name)}`}</h2>${tiles}${B.length ? `<div class="gros"><strong>${pct(avg)}</strong>${life(avg)}<span>${pl(W.length, 'victoire')} sur ${B.length}. Fourchette réelle : ${pct(lo)} à ${pct(hi)}.</span></div>` : '<p>Aucun combat avec ces filtres.</p>'}<p>${dec(cost)} d'élixir en moyenne.</p>${filters}`);
   if (!B.length) return void ($('app').innerHTML = html);

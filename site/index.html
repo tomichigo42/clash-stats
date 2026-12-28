@@ -350,7 +350,7 @@ function renderProfile() {
   let html = `${tabs('profil')}${data.players.length > 1 ? `<nav class="filters" style="margin:0 0 20px" aria-label="Joueur"><div>${data.players.map((p, i) => chip('p', i, esc(p.name))).join('')}</div></nav>` : ''}
 <h1>${esc(P.name)}</h1>
 <p class="sub">${LEAGUES[P.league] ? `<b>${LEAGUES[P.league]}</b> en mode classé. ${/* Le record de l'API peut dater de l'ancienne échelle à 10 ligues : on compare à la saison dernière. */ LEAGUES[P.last] ? P.last > P.league ? `Encore ${pl(P.last - P.league, 'ligue')} pour égaler la saison dernière (${LEAGUES[P.last]}).` : P.last < P.league ? `Déjà mieux que la saison dernière (${LEAGUES[P.last]}).` : 'Comme la saison dernière.' : ''} Fin de saison dans ${pl(days, 'jour')}.` : ''}</p>
-<div class="deck">${deck.map(c => `<div class="card"><img src="${esc(data.cards[c].i)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('t');this.remove()"><i aria-label="${data.cards[c].c} élixirs">${data.cards[c].c ?? '?'}</i>${esc(name(c))}</div>`).join('')}</div>
+<div class="deck">${deck.map(c => `<div class="card"><img src="${esc(data.cards[c].i)}" alt="" loading="lazy" onerror="const n=this.src.replace(/card(evolutions|heroes)/,'cards');if(n!==this.src)this.src=n;else{this.parentNode.classList.add('t');this.remove()}"><i aria-label="${data.cards[c].c} élixirs">${data.cards[c].c ?? '?'}</i>${esc(name(c))}</div>`).join('')}</div>
 <div class="filters"><div>${chip('deck', 'now', `Ce deck (${dec(cost)} d'élixir)`)}${chip('deck', 'all', 'Tous mes decks')}</div><div>${chip('days', 90, '90 jours')}${chip('days', 30, '30 jours')}</div><div>${chip('mode', 'c', 'Mode classé')}${chip('mode', 't', 'Trophées')}${chip('mode', 'd', 'Les deux')}</div></div>`;
 
   if (!B.length) {
