@@ -16,11 +16,13 @@ Application perso de Tom (pseudo Tomichigo) : stats Clash Royale permanentes, cl
 - Sous 20 combats, une statistique est présentée comme fragile.
 
 ## Interface
-- Direction retenue : le style de Clash Royale tel qu'il est en décembre 2026. La piste médiévale est abandonnée.
-- Design system « Arène » : https://claude.ai/artifact/Mv6cesxp2dEQcm2KeCS2t7 et dossier `design/`.
-- Lire `design/README.md` avant de toucher à l'interface : ce qu'on ne reprend pas du jeu, et la mention obligatoire en bas de page.
+- Direction retenue : reprendre le style de Clash Royale de décembre 2026, avec les visuels et la police du kit officiel de Supercell pour les fans (https://fankit.supercell.com/clashroyale). La piste médiévale est abandonnée.
+- Prototype privé, quatre écrans, à lire en premier : https://claude.ai/artifact/RXDa1xbfu7ERvWeYbG5anH
+- Design system « Arène », privé : https://claude.ai/artifact/Mv6cesxp2dEQcm2KeCS2t7
+- Ce dépôt et le site sont publics : n'y mettre ni les visuels du kit ni le prototype tant que Tom n'a pas décidé d'une mise en ligne. Ne pas utiliser de fichiers extraits du jeu.
+- Le site en ligne garde l'ancien habillage noir et violet.
 
 ## Prochaines étapes
-1. Choisir la « touche à nous » avec Tom.
-2. Appliquer Arène à `site/index.html`. Le site en ligne a encore l'ancien habillage noir et violet.
-3. Réorganiser : accueil sur le duel, quatre onglets en bas, identité demandée une seule fois, filtres derrière un bouton.
+1. Retours de Tom sur le prototype.
+2. Choisir avec lui comment l'utiliser à plusieurs : privé, ou public après adaptation.
+3. Brancher le prototype sur les vraies données et les défis.
