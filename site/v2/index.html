@@ -42,7 +42,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:900;padding:0}fie
 /* Tuiles */
 .tuiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
 .tuile{position:relative;background:var(--t,var(--unite));color:#fff;box-shadow:0 0 0 2px #0008;padding:5px 3px 7px;text-align:center;font-size:12.5px;line-height:1.2;font-weight:700;display:grid;justify-items:center;align-content:start;gap:5px;width:100%;hyphens:auto}
-.tuile .img{width:calc(100% - 10px);aspect-ratio:1;background:#0b0805;display:grid;place-items:center;overflow:hidden;position:relative}.tuile .img img{height:118%;max-width:none}.tuile .img svg{width:62%;height:62%}
+.tuile .img{width:calc(100% - 10px);aspect-ratio:1;background:#0b0805;display:grid;place-items:center;overflow:hidden;position:relative}.tuile .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.tuile .img svg{width:62%;height:62%}
 .tuile i{position:absolute;left:0;top:0;min-width:22px;background:#000;font:900 14px/22px Merriweather,serif}
 /* Barres de vie */
 .vie{height:14px;background:#a3221a;border:2px solid #120b04;box-shadow:0 1px #fff5}.vie i{display:block;height:100%;background:#3f9a2a;box-shadow:inset 0 3px #ffffff4d}.vie.gris{background:#6f6552}.vie.gris i{background:#a99a7a}
