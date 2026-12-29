@@ -10,7 +10,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -20,6 +20,10 @@ PROFILE_FIELDS = (
     "threeCrownWins", "currentPathOfLegendSeasonResult",
     "lastPathOfLegendSeasonResult", "bestPathOfLegendSeasonResult", "progress",
 )
+
+
+class Maintenance(RuntimeError):
+    """Supercell a coupé l'API : la prochaine collecte rattrapera."""
 
 
 def fetch(path, token, tries=3):
@@ -36,7 +40,8 @@ def fetch(path, token, tries=3):
             if err.code in (429, 500, 502, 503, 504) and attempt < tries:
                 time.sleep(5 * attempt)
                 continue
-            raise RuntimeError(f"HTTP {err.code} sur {path} : {body}") from err
+            kind = Maintenance if err.code == 503 and "inMaintenance" in body else RuntimeError
+            raise kind(f"HTTP {err.code} sur {path} : {body}") from err
         except (urllib.error.URLError, TimeoutError) as err:
             if attempt == tries:
                 raise RuntimeError(f"Réseau indisponible sur {path} : {err}") from err
@@ -102,7 +107,7 @@ def save_profile(data, tag, profile, now):
 
 def run(players, token, data, get=fetch):
     now = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.000Z")
-    errors = 0
+    errors = paused = 0
     for player in players:
         tag = player["tag"].upper().lstrip("#")
         path = "/players/" + urllib.parse.quote("#" + tag, safe="")
@@ -110,13 +115,23 @@ def run(players, token, data, get=fetch):
             added, gap = save_battles(data, tag, get(path + "/battlelog", token), now)
             save_profile(data, tag, get(path, token), now)
             print(f"{tag} : {added} nouveau(x) combat(s)" + (" | TROU POSSIBLE" if gap else ""))
+        except Maintenance:
+            paused += 1
+            print(f"{tag} : API en maintenance, on réessaie à la prochaine collecte")
         except RuntimeError as err:
             errors += 1
             print(f"{tag} : ÉCHEC : {err}", file=sys.stderr)
-    if errors < len(players):
+    last = data / "last_run.txt"
+    if paused:
+        # Une pause courte est normale. Au-delà de la veille, des combats risquent de se perdre : on alerte.
+        yesterday = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y%m%d")
+        if last.exists() and last.read_text(encoding="utf-8").strip() < yesterday:
+            errors += paused
+            print("L'API est en maintenance depuis plus d'un jour.", file=sys.stderr)
+    if errors + paused < len(players):
         # Change une fois par jour : preuve de vie, et GitHub ne met pas le planning en pause.
         data.mkdir(parents=True, exist_ok=True)
-        (data / "last_run.txt").write_text(now[:8] + "\n", encoding="utf-8")
+        last.write_text(now[:8] + "\n", encoding="utf-8")
     return errors
 
 

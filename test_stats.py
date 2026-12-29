@@ -5,7 +5,7 @@ from pathlib import Path
 
 from analysis import deck_type, session_ranks
 from build_db import build
-from collect import ROOT, read_jsonl, run
+from collect import ROOT, Maintenance, read_jsonl, run
 from export_site import export
 
 TAG = "2PGQ9QQQP"
@@ -35,6 +35,17 @@ class StatsTest(unittest.TestCase):
                 raise RuntimeError("HTTP 404")
             return log if path.endswith("battlelog") else {"name": "T", "trophies": trophies}
         return run([{"tag": "#" + p} for p in players], "x", self.data, get)
+
+    def test_maintenance(self):
+        """Une maintenance courte n'est pas une panne, une longue oui."""
+        def get(path, token):
+            raise Maintenance("503")
+        self.assertEqual(self.collect([battle(1)]), 0)
+        before = self.stored()
+        self.assertEqual(run([{"tag": "#" + TAG}], "x", self.data, get), 0)
+        self.assertEqual(self.stored(), before)
+        (self.data / "last_run.txt").write_text("20200101\n", encoding="utf-8")
+        self.assertEqual(run([{"tag": "#" + TAG}], "x", self.data, get), 1)
 
     def stored(self):
         return [b for f in self.data.glob("battles/*/*.jsonl") for b in read_jsonl(f)]
